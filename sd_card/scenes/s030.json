@@ -1,0 +1,16 @@
+{
+  "title": "A Heavy Blow",
+  "art": "preserves",
+  "text": "A stave clips your shoulder (-2HP), knocking you to one knee, yet the keeper freezes at the Earl's name. 'His Lordship ordered no blood spilled on his land,' his partner mutters. In the pause, Lionel bolts into the mist and beckons you.",
+  "choices": [
+    {
+      "text": "Follow Lionel to cover",
+      "next": "s031",
+      "set_flag": 5
+    },
+    {
+      "text": "Retreat to Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

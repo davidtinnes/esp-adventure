@@ -1,0 +1,29 @@
+{
+  "title": "Stag & Staves",
+  "art": "preserves",
+  "text": "In a fern-choked hollow, two burly gamekeepers have cornered Lionel beside a butchered stag. Iron-shod staves rise to strike. One keeper spots you stepping from the fog and bellows: 'Another thief!'",
+  "choices": [
+    {
+      "text": "Shout Earl Adrian's name",
+      "next": "s030",
+      "hp": -2
+    },
+    {
+      "text": "Throw rations as decoy",
+      "next": "s031",
+      "rat": -2,
+      "req_rat": 2,
+      "set_flag": 5
+    },
+    {
+      "text": "Show Keeper Pass",
+      "next": "s031",
+      "req_flag": 3,
+      "set_flag": 5
+    },
+    {
+      "text": "Draw steel and charge",
+      "next": "death_keepers"
+    }
+  ]
+}

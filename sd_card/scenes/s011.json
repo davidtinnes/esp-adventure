@@ -1,0 +1,36 @@
+{
+  "title": "Oak Counter",
+  "art": "inn",
+  "text": "'Roads are foul and keepers are mean,' the innkeeper grunts. 'Salt pork and oatcakes are 2 coin. A warm bed by the hearth is 2 coin. If you're short on silver, the yard needs timber split before dusk.'",
+  "choices": [
+    {
+      "text": "Buy rations (+3FD, 2c)",
+      "next": "s011",
+      "coin": -2,
+      "rat": 3,
+      "req_coin": 2
+    },
+    {
+      "text": "Rest by fire (+4HP, 2c)",
+      "next": "s011",
+      "coin": -2,
+      "hp": 4,
+      "day": 1,
+      "req_coin": 2
+    },
+    {
+      "text": "Split timber (+2c,-1HP)",
+      "next": "s015",
+      "coin": 2,
+      "hp": -1,
+      "day": 1,
+      "rat": -1,
+      "set_flag": 15,
+      "forbid_flag": 15
+    },
+    {
+      "text": "Step back to taproom",
+      "next": "s010"
+    }
+  ]
+}

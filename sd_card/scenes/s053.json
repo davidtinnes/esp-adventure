@@ -1,0 +1,11 @@
+{
+  "title": "Ciphered Plot",
+  "art": "windsor",
+  "text": "Adrian's jaw tightens as he scans the intercepted dispatch. 'So she means to lock me in Windsor and bend Parliament to her will. You have saved both my freedom and Perdita's household.'",
+  "choices": [
+    {
+      "text": "Swear service to Adrian",
+      "next": "s054"
+    }
+  ]
+}

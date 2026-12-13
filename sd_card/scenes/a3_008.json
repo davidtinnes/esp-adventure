@@ -1,0 +1,24 @@
+{
+  "title": "Basilica Cistern",
+  "art": "cistern",
+  "text": "Ancient marble columns rise from ink-black water beneath brick vaults. A torchlit wooden walkway leads toward a secret sea-gate on the Golden Horn.",
+  "choices": [
+    {
+      "text": "Follow walkway to pier",
+      "next": "a3_009",
+      "ward": 1
+    },
+    {
+      "text": "Clear spring (+2HP,+1WD)",
+      "next": "a3_008",
+      "hp": 2,
+      "ward": 1,
+      "forbid_flag": 24,
+      "set_flag": 24
+    },
+    {
+      "text": "Climb back to Bazaar",
+      "next": "a3_007"
+    }
+  ]
+}

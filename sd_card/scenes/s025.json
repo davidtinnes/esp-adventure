@@ -1,0 +1,19 @@
+{
+  "title": "Frost Tracks",
+  "art": "cottage",
+  "text": "Perdita points to muddy boot-prints heading east through the ferns. 'He went straight for the Earl's deer park. Take this herb poultice in case the keepers strike you.'",
+  "choices": [
+    {
+      "text": "Follow tracks (+2HP)",
+      "next": "s028",
+      "hp": 2,
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore",
+      "hp": 2
+    }
+  ]
+}

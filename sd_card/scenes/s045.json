@@ -1,0 +1,28 @@
+{
+  "title": "Ridge Ambush",
+  "art": "ambush",
+  "text": "Two London agents step from behind a boulder, pistols drawn! 'Hand over the Verney papers, Warden, and walk away.' Behind them on the ridge, a slight golden-haired youth freezes in alarm\u2014Earl Adrian!",
+  "choices": [
+    {
+      "text": "Signal Lionel to strike",
+      "next": "s047",
+      "req_flag": 5
+    },
+    {
+      "text": "Blind them with Lantern",
+      "next": "s048",
+      "req_flag": 4,
+      "hp": -2
+    },
+    {
+      "text": "Bribe them (4 coin)",
+      "next": "s048",
+      "coin": -4,
+      "req_coin": 4
+    },
+    {
+      "text": "Rush the pistol barrel",
+      "next": "death_agents"
+    }
+  ]
+}

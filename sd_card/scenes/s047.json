@@ -1,0 +1,11 @@
+{
+  "title": "Lionel Strikes",
+  "art": "ambush",
+  "text": "A sharp whistle splits the frost! Lionel drops from the crag above with a heavy shepherd's crook, knocking the lead agent's pistol into the ravine. The second rider scrambles down the scree in panic.",
+  "choices": [
+    {
+      "text": "Step forward to Adrian",
+      "next": "s050"
+    }
+  ]
+}

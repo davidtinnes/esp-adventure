@@ -1,0 +1,29 @@
+{
+  "title": "Lazaretto",
+  "art": "lazaretto",
+  "text": "Inside the canvas quarantine tent, an herb brazier crackles beside rows of straw cots. An exhausted Greek physician sorts glass phials by lantern light.",
+  "choices": [
+    {
+      "text": "Herb draught (+3WD,1c)",
+      "next": "a3_006",
+      "req_coin": 1,
+      "coin": -1,
+      "ward": 3,
+      "forbid_flag": 21,
+      "set_flag": 21
+    },
+    {
+      "text": "Bind wounds (+3HP,1c)",
+      "next": "a3_006",
+      "req_coin": 1,
+      "coin": -1,
+      "hp": 3,
+      "forbid_flag": 22,
+      "set_flag": 22
+    },
+    {
+      "text": "Return to Bosporus",
+      "next": "a3_001"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Lionel's Word",
+  "art": "cottage",
+  "text": "Lionel spits into the bracken. 'The keepers are hired brutes, but young Earl Adrian hates bloodshed. If they corner you in the park, don't draw steel\u2014shout Adrian's name. He walks the Northern Crag at dawn.'",
+  "choices": [
+    {
+      "text": "Offer 2c for letter",
+      "next": "s021",
+      "coin": -2,
+      "req_coin": 2,
+      "set_flag": 1
+    },
+    {
+      "text": "Share 1 ration (-1FD)",
+      "next": "s022",
+      "rat": -1,
+      "req_rat": 1
+    },
+    {
+      "text": "Head into Preserves",
+      "next": "s028",
+      "day": 1,
+      "rat": -1,
+      "set_flag": 7
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore",
+      "set_flag": 7
+    }
+  ]
+}

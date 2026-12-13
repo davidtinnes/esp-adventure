@@ -1,0 +1,19 @@
+{
+  "title": "Cavern Mouth",
+  "art": "sibyl_cave",
+  "text": "Bramble-veiled stone arches open into a vast subterranean dome. A pale shaft of light falls from an oculus above a carved Grecian couch and a glowing brazier.",
+  "choices": [
+    {
+      "text": "Approach the brazier",
+      "next": "a4_002"
+    },
+    {
+      "text": "Inspect the stone couch",
+      "next": "a4_003"
+    },
+    {
+      "text": "Step into deep shadow",
+      "next": "death_cavern"
+    }
+  ]
+}

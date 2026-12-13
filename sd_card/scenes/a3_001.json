@@ -1,0 +1,26 @@
+{
+  "title": "Bosporus Shore",
+  "art": "constantinople",
+  "text": "Crimson smoke stains the twilight above Constantinople. Domes and minarets rise behind breached walls while siege trenches scar the hills and campfires smolder in the gloom.",
+  "choices": [
+    {
+      "text": "Advance to trenches",
+      "next": "a3_002",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Visit field lazaretto",
+      "next": "a3_006"
+    },
+    {
+      "text": "Scavenge supply dump",
+      "next": "a3_004",
+      "forbid_flag": 18
+    },
+    {
+      "text": "Drink foul well water",
+      "next": "death_bosporus"
+    }
+  ]
+}

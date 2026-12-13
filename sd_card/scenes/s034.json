@@ -1,0 +1,19 @@
+{
+  "title": "The Snare Line",
+  "art": "stag_hollow",
+  "text": "A fat hare hangs in a brass wire snare. Taking it means food for the crags, though rustling in the undergrowth suggests a patrol is close.",
+  "choices": [
+    {
+      "text": "Take hare (+2FD, -1HP)",
+      "next": "s028",
+      "rat": 2,
+      "hp": -1,
+      "set_flag": 14,
+      "forbid_flag": 14
+    },
+    {
+      "text": "Leave it untouched",
+      "next": "s028"
+    }
+  ]
+}

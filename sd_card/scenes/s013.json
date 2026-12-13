@@ -1,0 +1,16 @@
+{
+  "title": "Sailor's Tale",
+  "art": "constantinople",
+  "text": "He leans close, coughing into a stained rag. 'Watch the young Earl, friend. Men in London grey coats were asking after him at Penrith. They say he walks the Northern Crag alone at first light.'",
+  "choices": [
+    {
+      "text": "Note the Crag rumor",
+      "next": "s010",
+      "set_flag": 7
+    },
+    {
+      "text": "Return to taproom",
+      "next": "s010"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Royal Letter",
+  "art": "windsor",
+  "text": "Adrian breaks the weathered seal and reads in silence, his face paling. 'My father swore to shelter Verney's children\u2014and my mother buried it. You have honored an oath older than the Republic, Warden.'",
+  "choices": [
+    {
+      "text": "Warn of eastern plague",
+      "next": "s054",
+      "req_flag": 2
+    },
+    {
+      "text": "Ask for passage south",
+      "next": "s054"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Shepherd Path",
+  "art": "crag",
+  "text": "Lionel points up toward the snow-streaked escarpment. 'Climb at dawn, not midnight. If you bring rope or a lantern, the slate won't kill you. Wait for me by the high cairn.'",
+  "choices": [
+    {
+      "text": "Go to North Trailhead",
+      "next": "s003",
+      "set_flag": 7
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore",
+      "set_flag": 7
+    }
+  ]
+}

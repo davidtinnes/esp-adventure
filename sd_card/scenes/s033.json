@@ -1,0 +1,24 @@
+{
+  "title": "Lodge Spoils",
+  "art": "preserves",
+  "text": "Inside the dim lodge you snatch the copper Keeper's Pass and a brass storm lantern before heavy boots crunch on the gravel outside. You vault the rear sill into the bracken.",
+  "choices": [
+    {
+      "text": "Take Keeper Pass",
+      "next": "s028",
+      "set_flag": 3,
+      "forbid_flag": 13
+    },
+    {
+      "text": "Grab Lantern & 2 coin",
+      "next": "s028",
+      "coin": 2,
+      "set_flag": 4,
+      "forbid_flag": 13
+    },
+    {
+      "text": "Slip into the bracken",
+      "next": "s028"
+    }
+  ]
+}

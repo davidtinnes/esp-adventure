@@ -1,0 +1,27 @@
+{
+  "title": "Ulswater Shore",
+  "art": "ulswater",
+  "text": "Grey ripples lap the shingle of Lake Ulswater. Woodsmoke drifts from the fells, and ravens circle the high crags to the north. Every day spent here burns rations, yet rushing unprepared into the hills is fatal.",
+  "choices": [
+    {
+      "text": "Perdita's cottage",
+      "next": "s020",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Fellsman's Inn",
+      "next": "s010"
+    },
+    {
+      "text": "Royal Preserves",
+      "next": "s028",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Northern Crag & Lake",
+      "next": "s003"
+    }
+  ]
+}

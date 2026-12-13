@@ -1,0 +1,33 @@
+{
+  "title": "Peddler's Cart",
+  "art": "peddler",
+  "text": "Glass phials clink beneath a waxed awning. A sharp-nosed peddler sells camphor plague-tonic, coils of hemp climbing rope, and brass storm lanterns. 'Winter kills the careless,' she remarks.",
+  "choices": [
+    {
+      "text": "Buy Plague Tonic (2c)",
+      "next": "s014",
+      "coin": -2,
+      "ward": 4,
+      "req_coin": 2,
+      "set_flag": 6
+    },
+    {
+      "text": "Buy Hemp Rope (2c)",
+      "next": "s014",
+      "coin": -2,
+      "req_coin": 2,
+      "set_flag": 8
+    },
+    {
+      "text": "Buy Storm Lantern (3c)",
+      "next": "s014",
+      "coin": -3,
+      "req_coin": 3,
+      "set_flag": 4
+    },
+    {
+      "text": "Back to Fellsman's Inn",
+      "next": "s010"
+    }
+  ]
+}

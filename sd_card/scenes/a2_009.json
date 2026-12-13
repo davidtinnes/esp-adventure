@@ -1,0 +1,30 @@
+{
+  "title": "Open Sea",
+  "art": "open_sea",
+  "text": "Black Mediterranean swells crash across the brigantine's deck as wind howls through the canvas. A brass lantern swings wildly from the mainmast while fever whispers below decks.",
+  "choices": [
+    {
+      "text": "Stand night watch (-1HP)",
+      "next": "a3_001",
+      "hp": -1,
+      "ward": 1,
+      "day": 2,
+      "rat": -1
+    },
+    {
+      "text": "Tend fevered crew (-1WD)",
+      "next": "a3_001",
+      "ward": -1,
+      "coin": 2,
+      "day": 2
+    },
+    {
+      "text": "Share tonic (+2WD)",
+      "next": "a3_001",
+      "req_flag": 6,
+      "ward": 2,
+      "day": 2,
+      "rat": -1
+    }
+  ]
+}

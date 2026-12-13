@@ -1,0 +1,22 @@
+{
+  "title": "Thames Quay",
+  "art": "westminster",
+  "text": "Fog rolls off the Thames past moored barges and creaking rigging. A weathered captain eyes the eastern horizon. 'The Bosporus is aflame and choked with fever. Only a sworn envoy boards my brigantine tonight.'",
+  "choices": [
+    {
+      "text": "Sail east (Warrant)",
+      "next": "a2_009",
+      "req_flag": 17,
+      "day": 2,
+      "rat": -1
+    },
+    {
+      "text": "Board by force",
+      "next": "death_thames"
+    },
+    {
+      "text": "Return to Windsor Gate",
+      "next": "a2_001"
+    }
+  ]
+}

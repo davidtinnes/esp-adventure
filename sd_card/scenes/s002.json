@@ -1,0 +1,27 @@
+{
+  "title": "Old Boathouse",
+  "art": "boathouse",
+  "text": "Half-submerged reeds hide a cedar skiff chained to a rotting jetty. Its hull is sound, though its oars are missing. Across the black water, the ruined bell-tower of the Drowned Chapel juts from a misty islet.",
+  "choices": [
+    {
+      "text": "Search jetty debris",
+      "next": "s004",
+      "set_flag": 16
+    },
+    {
+      "text": "Row to islet (Oars)",
+      "next": "s037",
+      "req_flag": 10,
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Swim across the narrows",
+      "next": "death_lake"
+    },
+    {
+      "text": "Back to the shore road",
+      "next": "hub_shore"
+    }
+  ]
+}

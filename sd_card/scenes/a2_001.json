@@ -1,0 +1,25 @@
+{
+  "title": "Windsor Gate",
+  "art": "windsor",
+  "text": "The feathered balloon settles onto a misty lawn outside Windsor's Round Tower. Sentry torches flicker along the outer ward. Earl Adrian awaits inside the great hall, while messengers warn of unrest in Westminster.",
+  "choices": [
+    {
+      "text": "Enter Windsor Great Hall",
+      "next": "a2_002"
+    },
+    {
+      "text": "Visit Windsor Armorer",
+      "next": "a2_004"
+    },
+    {
+      "text": "Ride toward Westminster",
+      "next": "a2_006",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Check balloon mooring",
+      "next": "a2_008"
+    }
+  ]
+}

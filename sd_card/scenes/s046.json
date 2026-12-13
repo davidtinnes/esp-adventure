@@ -1,0 +1,21 @@
+{
+  "title": "Scree Overlook",
+  "art": "ambush",
+  "text": "From a granite outcrop you spot two grey-coated London agents waiting in ambush along the main path while Earl Adrian walks unsuspectingly toward them. Loose boulders rest right above the agents' heads.",
+  "choices": [
+    {
+      "text": "Kick scree onto them!",
+      "next": "s048",
+      "hp": -1
+    },
+    {
+      "text": "Signal Lionel (Trust)",
+      "next": "s047",
+      "req_flag": 5
+    },
+    {
+      "text": "Walk down the main path",
+      "next": "s045"
+    }
+  ]
+}

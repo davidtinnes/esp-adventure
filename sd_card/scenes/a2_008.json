@@ -1,0 +1,17 @@
+{
+  "title": "Mooring Field",
+  "art": "balloon",
+  "text": "The feathered balloon rocks gently on its ropes as night deepens over the Thames valley. A lone sentry patrols the fence line.",
+  "choices": [
+    {
+      "text": "Walk to Windsor Gate",
+      "next": "a2_001"
+    },
+    {
+      "text": "Head to Thames Quay",
+      "next": "a2_005",
+      "day": 1,
+      "rat": -1
+    }
+  ]
+}

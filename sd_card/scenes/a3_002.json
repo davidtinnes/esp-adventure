@@ -1,0 +1,24 @@
+{
+  "title": "Siege Trenches",
+  "art": "trenches",
+  "text": "Exhausted sentries huddle beside timber parapets as ash drifts down like snow. A wounded scholar clutches a bundle of charred Greek scrolls near a brazier.",
+  "choices": [
+    {
+      "text": "Speak with scholar",
+      "next": "a3_003"
+    },
+    {
+      "text": "Slip into Grand Bazaar",
+      "next": "a3_007"
+    },
+    {
+      "text": "Push toward the gate",
+      "next": "a3_005",
+      "ward": -2
+    },
+    {
+      "text": "Pull back to shore",
+      "next": "a3_001"
+    }
+  ]
+}

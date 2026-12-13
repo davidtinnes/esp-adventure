@@ -1,0 +1,24 @@
+{
+  "title": "Keeper's Lodge",
+  "art": "preserves",
+  "text": "The stone lodge stands empty while its guards patrol the glen. Through an unlatched shutter you see a brass storm lantern, a copper patrol token, and a pouch of shillings on the table\u2014but a hound sleeps by the porch.",
+  "choices": [
+    {
+      "text": "Toss 1 ration to hound",
+      "next": "s033",
+      "rat": -1,
+      "req_rat": 1,
+      "set_flag": 13
+    },
+    {
+      "text": "Climb in quietly (-2HP)",
+      "next": "s033",
+      "hp": -2,
+      "set_flag": 13
+    },
+    {
+      "text": "Leave before guards come",
+      "next": "s028"
+    }
+  ]
+}

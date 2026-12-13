@@ -1,0 +1,15 @@
+{
+  "title": "Woodyard Talk",
+  "art": "peddler",
+  "text": "Your shoulders ache, but the innkeeper drops two silver shillings into your palm. While stacking ash logs, you overhear two grey-coated London riders muttering about intercepting a 'Verney packet' before Earl Adrian reads it.",
+  "choices": [
+    {
+      "text": "Eavesdrop closer",
+      "next": "s017"
+    },
+    {
+      "text": "Return to the taproom",
+      "next": "s010"
+    }
+  ]
+}

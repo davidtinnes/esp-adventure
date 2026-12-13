@@ -1,0 +1,27 @@
+{
+  "title": "Ulswater Shore",
+  "art": "ulswater",
+  "text": "Autumn 2090. Cold mist clings to Lake Ulswater. You are a Warden-Envoy sent north to recover a royal letter from the late Verney's cottage before London's agents seize it.\n\nA stone lane climbs into the beech woods. South lies Fellsman's Inn; east, the Earl's walled game preserve; north, the jagged slate crags.",
+  "choices": [
+    {
+      "text": "Beech woods & cottage",
+      "next": "s020",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Walk to Fellsman's Inn",
+      "next": "s010"
+    },
+    {
+      "text": "Scout Royal Preserves",
+      "next": "s028",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Inspect the lake shore",
+      "next": "s002"
+    }
+  ]
+}

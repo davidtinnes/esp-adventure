@@ -1,0 +1,11 @@
+{
+  "title": "Broken Ambush",
+  "art": "ambush",
+  "text": "A cascade of slate and blinding light sends the London agents reeling backward. A wild pistol shot cracks harmlessly into the snow before both men flee down the mountain track toward Penrith.",
+  "choices": [
+    {
+      "text": "Approach Earl Adrian",
+      "next": "s050"
+    }
+  ]
+}

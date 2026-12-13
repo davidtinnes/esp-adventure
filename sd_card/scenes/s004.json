@@ -1,0 +1,18 @@
+{
+  "title": "Rotting Jetty",
+  "art": "boathouse",
+  "text": "Beneath a collapsed turf roof you pry loose a pair of ash oars wrapped in tarred canvas, plus a rusted fish-spear. The floorboards groan and snap beneath your boots, scraping your shin.",
+  "choices": [
+    {
+      "text": "Take oars (-1HP)",
+      "next": "s002",
+      "hp": -1,
+      "set_flag": 10,
+      "forbid_flag": 16
+    },
+    {
+      "text": "Leave it and step back",
+      "next": "hub_shore"
+    }
+  ]
+}

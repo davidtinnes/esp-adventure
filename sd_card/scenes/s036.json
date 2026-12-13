@@ -1,0 +1,17 @@
+{
+  "title": "Marsh Secret",
+  "art": "marsh",
+  "text": "'Old stone markers line the marsh causeway,' Lionel whispers. 'Follow the white cairns and you won't sink. My father used to row there when London's spies watched our cottage.'",
+  "choices": [
+    {
+      "text": "Head to North Trailhead",
+      "next": "s003",
+      "set_flag": 7
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore",
+      "set_flag": 7
+    }
+  ]
+}

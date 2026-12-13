@@ -1,0 +1,12 @@
+{
+  "title": "Mooring Field",
+  "art": "balloon",
+  "text": "In a sheltered meadow east of the crag, a silk sailing balloon strains against hemp tethers, its feathered wings catching the north gale. Adrian hands you his signet and fresh provisions. 'Windsor awaits\u2014and dark news from Greece.'",
+  "choices": [
+    {
+      "text": "Board balloon south",
+      "next": "s055",
+      "set_flag": 11
+    }
+  ]
+}

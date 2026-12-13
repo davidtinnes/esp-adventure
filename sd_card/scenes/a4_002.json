@@ -1,0 +1,12 @@
+{
+  "title": "Sibyl Leaves",
+  "art": "sanctum",
+  "text": "Inscribed leaves rustle across the flagstones as warm firelight dances on ancient pillars. The final prophecy of survival and winter's end lies clear before you.",
+  "choices": [
+    {
+      "text": "Claim the prophecy",
+      "next": "a4_004",
+      "set_flag": 20
+    }
+  ]
+}

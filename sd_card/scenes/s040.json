@@ -1,0 +1,19 @@
+{
+  "title": "Sibyl's Vision",
+  "art": "chapel",
+  "text": "As your eyes trace the Greek hexameters, the chapel air turns scorching dry. You see empty cities, silent ships drifting on the Thames, and a lone figure walking Rome's ruins. You gasp back to reality, chilled to the marrow.",
+  "choices": [
+    {
+      "text": "Steady yourself (Leaf)",
+      "next": "s037",
+      "req_flag": 2,
+      "ward": 2
+    },
+    {
+      "text": "Shake off dread (-2WD)",
+      "next": "s037",
+      "ward": -2,
+      "set_flag": 2
+    }
+  ]
+}

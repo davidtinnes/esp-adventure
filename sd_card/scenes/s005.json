@@ -1,0 +1,25 @@
+{
+  "title": "Marsh Causeway",
+  "art": "marsh",
+  "text": "Flagstones vanish beneath peat-dark bog water. Without a guide or light, one false step drops a traveler into bottomless mire. The ruined islet chapel lies two hundred paces ahead.",
+  "choices": [
+    {
+      "text": "Use Lantern to cross",
+      "next": "s037",
+      "req_flag": 4
+    },
+    {
+      "text": "Follow Lionel's markers",
+      "next": "s037",
+      "req_flag": 5
+    },
+    {
+      "text": "Wade blindly in the fog",
+      "next": "death_marsh"
+    },
+    {
+      "text": "Turn back to trailhead",
+      "next": "s003"
+    }
+  ]
+}

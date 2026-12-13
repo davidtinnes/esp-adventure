@@ -1,0 +1,25 @@
+{
+  "title": "Castle Forge",
+  "art": "forge",
+  "text": "Hammer sparks ring in the smoky courtyard. The master armorer offers stout mail-backing and extra trail provisions for coin, though he eyes you sharply.",
+  "choices": [
+    {
+      "text": "Buy rations (+3FD, 2c)",
+      "next": "a2_004",
+      "coin": -2,
+      "rat": 3,
+      "req_coin": 2
+    },
+    {
+      "text": "Patch armor (+3HP, 2c)",
+      "next": "a2_004",
+      "coin": -2,
+      "hp": 3,
+      "req_coin": 2
+    },
+    {
+      "text": "Back to Windsor Gate",
+      "next": "a2_001"
+    }
+  ]
+}

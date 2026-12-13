@@ -1,0 +1,24 @@
+{
+  "title": "Westminster",
+  "art": "parliament",
+  "text": "Crowds murmur beneath grey stone arches as couriers gallop through mud. A hooded informant beckons from an alley with news of the Countess's guards.",
+  "choices": [
+    {
+      "text": "Hear informant (2c)",
+      "next": "a2_007",
+      "coin": -2,
+      "req_coin": 2,
+      "set_flag": 17
+    },
+    {
+      "text": "Argue with guards",
+      "next": "death_westminster"
+    },
+    {
+      "text": "Return to Windsor Gate",
+      "next": "a2_001",
+      "day": 1,
+      "rat": -1
+    }
+  ]
+}

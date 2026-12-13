@@ -1,0 +1,25 @@
+{
+  "title": "Drowned Chapel",
+  "art": "chapel",
+  "text": "Moss-draped arches rise from the black lake. Inside the flooded nave, rainwater drips onto a Grecian marble slab. An iron-bound reliquary sits behind a locked grate, and pale leaves etched with Greek verse float in the font.",
+  "choices": [
+    {
+      "text": "Unlock grate (Key)",
+      "next": "s038",
+      "req_flag": 9
+    },
+    {
+      "text": "Force the rusted grate",
+      "next": "s039",
+      "hp": -3
+    },
+    {
+      "text": "Read the floating verse",
+      "next": "s040"
+    },
+    {
+      "text": "Leave the eerie islet",
+      "next": "hub_shore"
+    }
+  ]
+}

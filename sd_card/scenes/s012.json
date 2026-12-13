@@ -1,0 +1,31 @@
+{
+  "title": "Eastern Sailor",
+  "art": "constantinople",
+  "text": "The sailor's eyes are bloodshot and wet. 'Came off a collier from Smyrna,' he rasps. 'Constantinople is choking on black fever. I stole a silver Sibylline leaf from a Greek shrine\u2014take it for 2 coin before I burn up.'",
+  "choices": [
+    {
+      "text": "Buy Sibylline leaf (2c)",
+      "next": "s013",
+      "coin": -2,
+      "req_coin": 2,
+      "set_flag": 2
+    },
+    {
+      "text": "Share his cup for lore",
+      "next": "s013",
+      "ward": -4,
+      "set_flag": 7
+    },
+    {
+      "text": "Give Tonic (+3c, Leaf)",
+      "next": "s016",
+      "req_flag": 6,
+      "coin": 3,
+      "set_flag": 2
+    },
+    {
+      "text": "Keep your distance",
+      "next": "s010"
+    }
+  ]
+}

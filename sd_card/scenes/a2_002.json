@@ -1,0 +1,25 @@
+{
+  "title": "Windsor Hall",
+  "art": "windsor_hall",
+  "text": "Tapestries stir in the draft as Adrian studies dispatches by candlelight. 'London is divided,' he murmurs. 'My mother's partisans hold the river stairs, and a ship from Constantinople brings grim tidings.'",
+  "choices": [
+    {
+      "text": "Present Adrian's Signet",
+      "next": "a2_003",
+      "req_flag": 11
+    },
+    {
+      "text": "Show Sibylline leaf",
+      "next": "a2_003",
+      "req_flag": 2
+    },
+    {
+      "text": "Ask for a ship east",
+      "next": "a2_005"
+    },
+    {
+      "text": "Return to Castle Gate",
+      "next": "a2_001"
+    }
+  ]
+}

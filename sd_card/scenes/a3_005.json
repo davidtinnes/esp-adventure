@@ -1,0 +1,16 @@
+{
+  "title": "Breached Wall",
+  "art": "trenches",
+  "text": "Heat and smoke billow through a shattered gatehouse. Beyond the ruins, a coastal galley prepares to run west toward Italy under cover of dark.",
+  "choices": [
+    {
+      "text": "Slip to Golden Horn",
+      "next": "a3_009"
+    },
+    {
+      "text": "Linger in ash (-3WD)",
+      "next": "a3_002",
+      "ward": -3
+    }
+  ]
+}

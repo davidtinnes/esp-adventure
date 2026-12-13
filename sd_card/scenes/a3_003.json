@@ -1,0 +1,19 @@
+{
+  "title": "Broken Scrolls",
+  "art": "trenches",
+  "text": "'The Sibyl's words were scattered across the western sea,' the scholar whispers through dry lips. 'Beyond the burning walls, a path leads toward Cumae's cavern for those who bear the leaf.'",
+  "choices": [
+    {
+      "text": "Take Sibyl clue",
+      "next": "a3_005",
+      "set_flag": 19
+    },
+    {
+      "text": "Offer tonic (+Ward)",
+      "next": "a3_005",
+      "req_flag": 6,
+      "ward": 2,
+      "set_flag": 19
+    }
+  ]
+}

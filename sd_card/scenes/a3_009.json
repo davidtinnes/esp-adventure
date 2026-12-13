@@ -1,0 +1,24 @@
+{
+  "title": "Golden Horn",
+  "art": "galley",
+  "text": "Firelight shimmers across dark harbor water below burning domes. A sleek coastal galley waits at the stone quay, oars shipped for a midnight dash west to Italy.",
+  "choices": [
+    {
+      "text": "Sail west (-1FD, 3d)",
+      "next": "a4_000",
+      "day": 3,
+      "rat": -1
+    },
+    {
+      "text": "Bribe crew (2c, fast)",
+      "next": "a4_000",
+      "req_coin": 2,
+      "coin": -2,
+      "day": 2
+    },
+    {
+      "text": "Back to Breached Wall",
+      "next": "a3_005"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Northern Crag",
+  "art": "crag",
+  "text": "Wind howls off the snow-creviced cliffs above Ulswater. The slate ledge narrows to a hand's breadth above a sheer drop. Dusk is already bruising the sky purple.",
+  "choices": [
+    {
+      "text": "Climb using Hemp Rope",
+      "next": "s044",
+      "req_flag": 8
+    },
+    {
+      "text": "Take Lionel's sheep-path",
+      "next": "s044",
+      "req_flag": 5
+    },
+    {
+      "text": "Camp till dawn (-1FD)",
+      "next": "s043",
+      "day": 1,
+      "rat": -1,
+      "req_rat": 1
+    },
+    {
+      "text": "Climb blind in darkness",
+      "next": "death_crag"
+    }
+  ]
+}

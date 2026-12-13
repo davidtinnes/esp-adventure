@@ -1,0 +1,1560 @@
+{
+  "s001": {
+    "title": "Ulswater Shore",
+    "art": "ulswater",
+    "text": "Autumn 2090. Cold mist clings to Lake Ulswater. You are a Warden-Envoy sent north to recover a royal letter from the late Verney's cottage before London's agents seize it.\n\nA stone lane climbs into the beech woods. South lies Fellsman's Inn; east, the Earl's walled game preserve; north, the jagged slate crags.",
+    "choices": [
+      {
+        "text": "Beech woods & cottage",
+        "next": "s020",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Walk to Fellsman's Inn",
+        "next": "s010"
+      },
+      {
+        "text": "Scout Royal Preserves",
+        "next": "s028",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Inspect the lake shore",
+        "next": "s002"
+      }
+    ]
+  },
+  "hub_shore": {
+    "title": "Ulswater Shore",
+    "art": "ulswater",
+    "text": "Grey ripples lap the shingle of Lake Ulswater. Woodsmoke drifts from the fells, and ravens circle the high crags to the north. Every day spent here burns rations, yet rushing unprepared into the hills is fatal.",
+    "choices": [
+      {
+        "text": "Perdita's cottage",
+        "next": "s020",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Fellsman's Inn",
+        "next": "s010"
+      },
+      {
+        "text": "Royal Preserves",
+        "next": "s028",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Northern Crag & Lake",
+        "next": "s003"
+      }
+    ]
+  },
+  "s002": {
+    "title": "Old Boathouse",
+    "art": "boathouse",
+    "text": "Half-submerged reeds hide a cedar skiff chained to a rotting jetty. Its hull is sound, though its oars are missing. Across the black water, the ruined bell-tower of the Drowned Chapel juts from a misty islet.",
+    "choices": [
+      {
+        "text": "Search jetty debris",
+        "next": "s004",
+        "set_flag": 16
+      },
+      {
+        "text": "Row to islet (Oars)",
+        "next": "s037",
+        "req_flag": 10,
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Swim across the narrows",
+        "next": "death_lake"
+      },
+      {
+        "text": "Back to the shore road",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s003": {
+    "title": "North Trail",
+    "art": "crag",
+    "text": "The northern road splits at a weathered milestone. The steep slate path climbs toward the icy Northern Crag; a muddy track winds back down to the sunken boathouse and the marsh causeway.",
+    "choices": [
+      {
+        "text": "Ascend Northern Crag",
+        "next": "s042",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Check sunken boathouse",
+        "next": "s002"
+      },
+      {
+        "text": "Cross marsh causeway",
+        "next": "s005",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s004": {
+    "title": "Rotting Jetty",
+    "art": "boathouse",
+    "text": "Beneath a collapsed turf roof you pry loose a pair of ash oars wrapped in tarred canvas, plus a rusted fish-spear. The floorboards groan and snap beneath your boots, scraping your shin.",
+    "choices": [
+      {
+        "text": "Take oars (-1HP)",
+        "next": "s002",
+        "hp": -1,
+        "set_flag": 10,
+        "forbid_flag": 16
+      },
+      {
+        "text": "Leave it and step back",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s005": {
+    "title": "Marsh Causeway",
+    "art": "marsh",
+    "text": "Flagstones vanish beneath peat-dark bog water. Without a guide or light, one false step drops a traveler into bottomless mire. The ruined islet chapel lies two hundred paces ahead.",
+    "choices": [
+      {
+        "text": "Use Lantern to cross",
+        "next": "s037",
+        "req_flag": 4
+      },
+      {
+        "text": "Follow Lionel's markers",
+        "next": "s037",
+        "req_flag": 5
+      },
+      {
+        "text": "Wade blindly in the fog",
+        "next": "death_marsh"
+      },
+      {
+        "text": "Turn back to trailhead",
+        "next": "s003"
+      }
+    ]
+  },
+  "s010": {
+    "title": "Fellsman's Inn",
+    "art": "inn",
+    "text": "Peat smoke and roasted barley warm the low-beamed taproom. The innkeeper wipes pewter mugs behind the oak bar. In the corner, a feverish sailor from Constantinople clutches a tin box. Outside, an apothecary's cart stands in the yard.",
+    "choices": [
+      {
+        "text": "Trade with innkeeper",
+        "next": "s011"
+      },
+      {
+        "text": "Talk to eastern sailor",
+        "next": "s012"
+      },
+      {
+        "text": "Visit apothecary cart",
+        "next": "s014"
+      },
+      {
+        "text": "Leave for Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s011": {
+    "title": "Oak Counter",
+    "art": "inn",
+    "text": "'Roads are foul and keepers are mean,' the innkeeper grunts. 'Salt pork and oatcakes are 2 coin. A warm bed by the hearth is 2 coin. If you're short on silver, the yard needs timber split before dusk.'",
+    "choices": [
+      {
+        "text": "Buy rations (+3FD, 2c)",
+        "next": "s011",
+        "coin": -2,
+        "rat": 3,
+        "req_coin": 2
+      },
+      {
+        "text": "Rest by fire (+4HP, 2c)",
+        "next": "s011",
+        "coin": -2,
+        "hp": 4,
+        "day": 1,
+        "req_coin": 2
+      },
+      {
+        "text": "Split timber (+2c,-1HP)",
+        "next": "s015",
+        "coin": 2,
+        "hp": -1,
+        "day": 1,
+        "rat": -1,
+        "set_flag": 15,
+        "forbid_flag": 15
+      },
+      {
+        "text": "Step back to taproom",
+        "next": "s010"
+      }
+    ]
+  },
+  "s012": {
+    "title": "Eastern Sailor",
+    "art": "constantinople",
+    "text": "The sailor's eyes are bloodshot and wet. 'Came off a collier from Smyrna,' he rasps. 'Constantinople is choking on black fever. I stole a silver Sibylline leaf from a Greek shrine\u2014take it for 2 coin before I burn up.'",
+    "choices": [
+      {
+        "text": "Buy Sibylline leaf (2c)",
+        "next": "s013",
+        "coin": -2,
+        "req_coin": 2,
+        "set_flag": 2
+      },
+      {
+        "text": "Share his cup for lore",
+        "next": "s013",
+        "ward": -4,
+        "set_flag": 7
+      },
+      {
+        "text": "Give Tonic (+3c, Leaf)",
+        "next": "s016",
+        "req_flag": 6,
+        "coin": 3,
+        "set_flag": 2
+      },
+      {
+        "text": "Keep your distance",
+        "next": "s010"
+      }
+    ]
+  },
+  "s013": {
+    "title": "Sailor's Tale",
+    "art": "constantinople",
+    "text": "He leans close, coughing into a stained rag. 'Watch the young Earl, friend. Men in London grey coats were asking after him at Penrith. They say he walks the Northern Crag alone at first light.'",
+    "choices": [
+      {
+        "text": "Note the Crag rumor",
+        "next": "s010",
+        "set_flag": 7
+      },
+      {
+        "text": "Return to taproom",
+        "next": "s010"
+      }
+    ]
+  },
+  "s014": {
+    "title": "Peddler's Cart",
+    "art": "peddler",
+    "text": "Glass phials clink beneath a waxed awning. A sharp-nosed peddler sells camphor plague-tonic, coils of hemp climbing rope, and brass storm lanterns. 'Winter kills the careless,' she remarks.",
+    "choices": [
+      {
+        "text": "Buy Plague Tonic (2c)",
+        "next": "s014",
+        "coin": -2,
+        "ward": 4,
+        "req_coin": 2,
+        "set_flag": 6
+      },
+      {
+        "text": "Buy Hemp Rope (2c)",
+        "next": "s014",
+        "coin": -2,
+        "req_coin": 2,
+        "set_flag": 8
+      },
+      {
+        "text": "Buy Storm Lantern (3c)",
+        "next": "s014",
+        "coin": -3,
+        "req_coin": 3,
+        "set_flag": 4
+      },
+      {
+        "text": "Back to Fellsman's Inn",
+        "next": "s010"
+      }
+    ]
+  },
+  "s015": {
+    "title": "Woodyard Talk",
+    "art": "peddler",
+    "text": "Your shoulders ache, but the innkeeper drops two silver shillings into your palm. While stacking ash logs, you overhear two grey-coated London riders muttering about intercepting a 'Verney packet' before Earl Adrian reads it.",
+    "choices": [
+      {
+        "text": "Eavesdrop closer",
+        "next": "s017"
+      },
+      {
+        "text": "Return to the taproom",
+        "next": "s010"
+      }
+    ]
+  },
+  "s016": {
+    "title": "Grateful Soul",
+    "art": "constantinople",
+    "text": "The sailor drinks the camphor vinegar greedily, his trembling easing. Tears cut tracks through his grime. 'God bless you, Warden. Take the silver leaf and my last three shillings\u2014and beware the grey-coated men from London!'",
+    "choices": [
+      {
+        "text": "Return to the taproom",
+        "next": "s010",
+        "set_flag": 7
+      }
+    ]
+  },
+  "s017": {
+    "title": "London Agents",
+    "art": "peddler",
+    "text": "Pressed behind the rain barrel, you hear the taller rider hiss: 'The Countess wants the boy brought south in chains if need be. Check the Drowned Chapel at midnight\u2014old Verney hid papers there.' One boot turns toward the yard.",
+    "choices": [
+      {
+        "text": "Slip inside quietly",
+        "next": "s010",
+        "set_flag": 12
+      },
+      {
+        "text": "Confront them now",
+        "next": "death_agents"
+      }
+    ]
+  },
+  "s020": {
+    "title": "Beech Gate",
+    "art": "cottage",
+    "text": "Pale and watchful, Perdita Verney stands beside a dry-stone cottage beneath copper beech trees. Behind her, her wild-eyed brother Lionel sharpens a poaching knife. 'The Earl's keepers beat trespassers,' she warns. 'State your business.'",
+    "choices": [
+      {
+        "text": "Offer 2c for the letter",
+        "next": "s021",
+        "coin": -2,
+        "req_coin": 2,
+        "set_flag": 1
+      },
+      {
+        "text": "Share 1 ration politely",
+        "next": "s022",
+        "rat": -1,
+        "req_rat": 1
+      },
+      {
+        "text": "Demand it by law",
+        "next": "death_lionel"
+      },
+      {
+        "text": "Ask about Earl Adrian",
+        "next": "s023"
+      }
+    ]
+  },
+  "s021": {
+    "title": "Verney Seal",
+    "art": "cottage",
+    "text": "Perdita pockets the silver without smiling and fetches a yellowed, unsealed testamentary letter addressed to the late King. 'Our father's ruin is written there,' she says softly. 'Take this rusted key too\u2014it opens the Drowned Chapel.'",
+    "choices": [
+      {
+        "text": "Take letter & key",
+        "next": "s024",
+        "set_flag": 9
+      },
+      {
+        "text": "Ask where Lionel went",
+        "next": "s025",
+        "set_flag": 9
+      }
+    ]
+  },
+  "s022": {
+    "title": "Broken Bread",
+    "art": "cottage",
+    "text": "Perdita's stern posture softens as she takes the oatcakes. Even Lionel lowers his blade. 'Winter comes early to Cumberland,' she murmurs. 'If you seek our father's letter to the King, I'll trust you with it\u2014for a promise to protect Lionel.'",
+    "choices": [
+      {
+        "text": "Swear to aid Lionel",
+        "next": "s021",
+        "set_flag": 1
+      },
+      {
+        "text": "Ask about the preserves",
+        "next": "s023"
+      }
+    ]
+  },
+  "s023": {
+    "title": "Lionel's Word",
+    "art": "cottage",
+    "text": "Lionel spits into the bracken. 'The keepers are hired brutes, but young Earl Adrian hates bloodshed. If they corner you in the park, don't draw steel\u2014shout Adrian's name. He walks the Northern Crag at dawn.'",
+    "choices": [
+      {
+        "text": "Offer 2c for letter",
+        "next": "s021",
+        "coin": -2,
+        "req_coin": 2,
+        "set_flag": 1
+      },
+      {
+        "text": "Share 1 ration (-1FD)",
+        "next": "s022",
+        "rat": -1,
+        "req_rat": 1
+      },
+      {
+        "text": "Head into Preserves",
+        "next": "s028",
+        "day": 1,
+        "rat": -1,
+        "set_flag": 7
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore",
+        "set_flag": 7
+      }
+    ]
+  },
+  "s024": {
+    "title": "Cottage Hearth",
+    "art": "cottage",
+    "text": "Before you leave, Perdita glances nervously toward the eastern ridge. 'Lionel slipped into the Royal Preserves an hour ago to check his snares. The keepers doubled their patrols today. If they catch him, he'll hang.'",
+    "choices": [
+      {
+        "text": "Go help Lionel now",
+        "next": "s028",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Head for Northern Crag",
+        "next": "s003"
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s025": {
+    "title": "Frost Tracks",
+    "art": "cottage",
+    "text": "Perdita points to muddy boot-prints heading east through the ferns. 'He went straight for the Earl's deer park. Take this herb poultice in case the keepers strike you.'",
+    "choices": [
+      {
+        "text": "Follow tracks (+2HP)",
+        "next": "s028",
+        "hp": 2,
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore",
+        "hp": 2
+      }
+    ]
+  },
+  "s028": {
+    "title": "Royal Preserve",
+    "art": "preserves",
+    "text": "Tall oak palings enclose the Earl's misty deer park. Inside, silver birches drip with cold fog. You spot fresh snare-wire near a thicket, a lantern bobbing near the old Keeper's Lodge, and shouting deeper in the glen.",
+    "choices": [
+      {
+        "text": "Follow the shouting",
+        "next": "s029"
+      },
+      {
+        "text": "Sneak to Keeper Lodge",
+        "next": "s032"
+      },
+      {
+        "text": "Check poaching snares",
+        "next": "s034"
+      },
+      {
+        "text": "Slip back to Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s029": {
+    "title": "Stag & Staves",
+    "art": "preserves",
+    "text": "In a fern-choked hollow, two burly gamekeepers have cornered Lionel beside a butchered stag. Iron-shod staves rise to strike. One keeper spots you stepping from the fog and bellows: 'Another thief!'",
+    "choices": [
+      {
+        "text": "Shout Earl Adrian's name",
+        "next": "s030",
+        "hp": -2
+      },
+      {
+        "text": "Throw rations as decoy",
+        "next": "s031",
+        "rat": -2,
+        "req_rat": 2,
+        "set_flag": 5
+      },
+      {
+        "text": "Show Keeper Pass",
+        "next": "s031",
+        "req_flag": 3,
+        "set_flag": 5
+      },
+      {
+        "text": "Draw steel and charge",
+        "next": "death_keepers"
+      }
+    ]
+  },
+  "s030": {
+    "title": "A Heavy Blow",
+    "art": "preserves",
+    "text": "A stave clips your shoulder (-2HP), knocking you to one knee, yet the keeper freezes at the Earl's name. 'His Lordship ordered no blood spilled on his land,' his partner mutters. In the pause, Lionel bolts into the mist and beckons you.",
+    "choices": [
+      {
+        "text": "Follow Lionel to cover",
+        "next": "s031",
+        "set_flag": 5
+      },
+      {
+        "text": "Retreat to Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s031": {
+    "title": "Lionel's Debt",
+    "art": "preserves",
+    "text": "Panting beneath a hollow oak, Lionel grins fiercely. 'You stood your ground for a stranger. Take these dried venison strips. I know the secret sheep-track up the Northern Crag\u2014and I'll vouch for you to Earl Adrian himself.'",
+    "choices": [
+      {
+        "text": "Take venison (+2FD)",
+        "next": "s035",
+        "rat": 2,
+        "set_flag": 5
+      },
+      {
+        "text": "Ask about Drowned Chapel",
+        "next": "s036",
+        "rat": 2,
+        "set_flag": 5
+      }
+    ]
+  },
+  "s032": {
+    "title": "Keeper's Lodge",
+    "art": "preserves",
+    "text": "The stone lodge stands empty while its guards patrol the glen. Through an unlatched shutter you see a brass storm lantern, a copper patrol token, and a pouch of shillings on the table\u2014but a hound sleeps by the porch.",
+    "choices": [
+      {
+        "text": "Toss 1 ration to hound",
+        "next": "s033",
+        "rat": -1,
+        "req_rat": 1,
+        "set_flag": 13
+      },
+      {
+        "text": "Climb in quietly (-2HP)",
+        "next": "s033",
+        "hp": -2,
+        "set_flag": 13
+      },
+      {
+        "text": "Leave before guards come",
+        "next": "s028"
+      }
+    ]
+  },
+  "s033": {
+    "title": "Lodge Spoils",
+    "art": "preserves",
+    "text": "Inside the dim lodge you snatch the copper Keeper's Pass and a brass storm lantern before heavy boots crunch on the gravel outside. You vault the rear sill into the bracken.",
+    "choices": [
+      {
+        "text": "Take Keeper Pass",
+        "next": "s028",
+        "set_flag": 3,
+        "forbid_flag": 13
+      },
+      {
+        "text": "Grab Lantern & 2 coin",
+        "next": "s028",
+        "coin": 2,
+        "set_flag": 4,
+        "forbid_flag": 13
+      },
+      {
+        "text": "Slip into the bracken",
+        "next": "s028"
+      }
+    ]
+  },
+  "s034": {
+    "title": "The Snare Line",
+    "art": "stag_hollow",
+    "text": "A fat hare hangs in a brass wire snare. Taking it means food for the crags, though rustling in the undergrowth suggests a patrol is close.",
+    "choices": [
+      {
+        "text": "Take hare (+2FD, -1HP)",
+        "next": "s028",
+        "rat": 2,
+        "hp": -1,
+        "set_flag": 14,
+        "forbid_flag": 14
+      },
+      {
+        "text": "Leave it untouched",
+        "next": "s028"
+      }
+    ]
+  },
+  "s035": {
+    "title": "Shepherd Path",
+    "art": "crag",
+    "text": "Lionel points up toward the snow-streaked escarpment. 'Climb at dawn, not midnight. If you bring rope or a lantern, the slate won't kill you. Wait for me by the high cairn.'",
+    "choices": [
+      {
+        "text": "Go to North Trailhead",
+        "next": "s003",
+        "set_flag": 7
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore",
+        "set_flag": 7
+      }
+    ]
+  },
+  "s036": {
+    "title": "Marsh Secret",
+    "art": "marsh",
+    "text": "'Old stone markers line the marsh causeway,' Lionel whispers. 'Follow the white cairns and you won't sink. My father used to row there when London's spies watched our cottage.'",
+    "choices": [
+      {
+        "text": "Head to North Trailhead",
+        "next": "s003",
+        "set_flag": 7
+      },
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore",
+        "set_flag": 7
+      }
+    ]
+  },
+  "s037": {
+    "title": "Drowned Chapel",
+    "art": "chapel",
+    "text": "Moss-draped arches rise from the black lake. Inside the flooded nave, rainwater drips onto a Grecian marble slab. An iron-bound reliquary sits behind a locked grate, and pale leaves etched with Greek verse float in the font.",
+    "choices": [
+      {
+        "text": "Unlock grate (Key)",
+        "next": "s038",
+        "req_flag": 9
+      },
+      {
+        "text": "Force the rusted grate",
+        "next": "s039",
+        "hp": -3
+      },
+      {
+        "text": "Read the floating verse",
+        "next": "s040"
+      },
+      {
+        "text": "Leave the eerie islet",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s038": {
+    "title": "Reliquary Box",
+    "art": "chapel",
+    "text": "Perdita's key turns with a dry click. Inside lies a waterproof oilskin packet: four silver crowns, a coil of fine hemp rope, and a ciphered warning that the Countess intends to declare Adrian mad and seize Windsor.",
+    "choices": [
+      {
+        "text": "Take silver & rope (+4c)",
+        "next": "s041",
+        "coin": 4,
+        "set_flag": 8
+      },
+      {
+        "text": "Take dispatch & silver",
+        "next": "s041",
+        "coin": 4,
+        "set_flag": 12
+      }
+    ]
+  },
+  "s039": {
+    "title": "Rusted Iron",
+    "art": "chapel",
+    "text": "The iron bars snap with a shriek, slicing your palm (-3HP). Reaching inside, you retrieve three tarnished shillings and a damp dispatch naming the Countess's agents in Penrith.",
+    "choices": [
+      {
+        "text": "Pocket coin & dispatch",
+        "next": "s041",
+        "coin": 3,
+        "set_flag": 12
+      }
+    ]
+  },
+  "s040": {
+    "title": "Sibyl's Vision",
+    "art": "chapel",
+    "text": "As your eyes trace the Greek hexameters, the chapel air turns scorching dry. You see empty cities, silent ships drifting on the Thames, and a lone figure walking Rome's ruins. You gasp back to reality, chilled to the marrow.",
+    "choices": [
+      {
+        "text": "Steady yourself (Leaf)",
+        "next": "s037",
+        "req_flag": 2,
+        "ward": 2
+      },
+      {
+        "text": "Shake off dread (-2WD)",
+        "next": "s037",
+        "ward": -2,
+        "set_flag": 2
+      }
+    ]
+  },
+  "s041": {
+    "title": "Shore Lanterns",
+    "art": "chapel",
+    "text": "Far across the water, two sharp lantern beams sweep the boathouse\u2014the Countess's riders are searching the shore. You wait in silence until the lights turn south toward Penrith, then slip back across the lake.",
+    "choices": [
+      {
+        "text": "Return to Ulswater",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s042": {
+    "title": "Northern Crag",
+    "art": "crag",
+    "text": "Wind howls off the snow-creviced cliffs above Ulswater. The slate ledge narrows to a hand's breadth above a sheer drop. Dusk is already bruising the sky purple.",
+    "choices": [
+      {
+        "text": "Climb using Hemp Rope",
+        "next": "s044",
+        "req_flag": 8
+      },
+      {
+        "text": "Take Lionel's sheep-path",
+        "next": "s044",
+        "req_flag": 5
+      },
+      {
+        "text": "Camp till dawn (-1FD)",
+        "next": "s043",
+        "day": 1,
+        "rat": -1,
+        "req_rat": 1
+      },
+      {
+        "text": "Climb blind in darkness",
+        "next": "death_crag"
+      }
+    ]
+  },
+  "s043": {
+    "title": "Frosty Camp",
+    "art": "crag",
+    "text": "Huddled beneath an overhang, you chew dry oatcake while sleet hisses across the scree. Without a lantern or fire, the bitter chill steals into your lungs, yet by dawn the slate ledge is clear to read.",
+    "choices": [
+      {
+        "text": "Warm by Lantern (safe)",
+        "next": "s044",
+        "req_flag": 4
+      },
+      {
+        "text": "Ascend at dawn (-2HP)",
+        "next": "s044",
+        "hp": -2
+      },
+      {
+        "text": "Descend back to shore",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s044": {
+    "title": "The High Cairn",
+    "art": "crag",
+    "text": "You crest the icy ridge as pale gold breaks over the eastern fells. Below, Lake Ulswater gleams like hammered pewter. A narrow ridge leads to the Summit Overlook, where voices carry on the wind.",
+    "choices": [
+      {
+        "text": "Approach the Overlook",
+        "next": "s045"
+      },
+      {
+        "text": "Scout the rocks first",
+        "next": "s046"
+      },
+      {
+        "text": "Climb back down",
+        "next": "hub_shore"
+      }
+    ]
+  },
+  "s045": {
+    "title": "Ridge Ambush",
+    "art": "ambush",
+    "text": "Two London agents step from behind a boulder, pistols drawn! 'Hand over the Verney papers, Warden, and walk away.' Behind them on the ridge, a slight golden-haired youth freezes in alarm\u2014Earl Adrian!",
+    "choices": [
+      {
+        "text": "Signal Lionel to strike",
+        "next": "s047",
+        "req_flag": 5
+      },
+      {
+        "text": "Blind them with Lantern",
+        "next": "s048",
+        "req_flag": 4,
+        "hp": -2
+      },
+      {
+        "text": "Bribe them (4 coin)",
+        "next": "s048",
+        "coin": -4,
+        "req_coin": 4
+      },
+      {
+        "text": "Rush the pistol barrel",
+        "next": "death_agents"
+      }
+    ]
+  },
+  "s046": {
+    "title": "Scree Overlook",
+    "art": "ambush",
+    "text": "From a granite outcrop you spot two grey-coated London agents waiting in ambush along the main path while Earl Adrian walks unsuspectingly toward them. Loose boulders rest right above the agents' heads.",
+    "choices": [
+      {
+        "text": "Kick scree onto them!",
+        "next": "s048",
+        "hp": -1
+      },
+      {
+        "text": "Signal Lionel (Trust)",
+        "next": "s047",
+        "req_flag": 5
+      },
+      {
+        "text": "Walk down the main path",
+        "next": "s045"
+      }
+    ]
+  },
+  "s047": {
+    "title": "Lionel Strikes",
+    "art": "ambush",
+    "text": "A sharp whistle splits the frost! Lionel drops from the crag above with a heavy shepherd's crook, knocking the lead agent's pistol into the ravine. The second rider scrambles down the scree in panic.",
+    "choices": [
+      {
+        "text": "Step forward to Adrian",
+        "next": "s050"
+      }
+    ]
+  },
+  "s048": {
+    "title": "Broken Ambush",
+    "art": "ambush",
+    "text": "A cascade of slate and blinding light sends the London agents reeling backward. A wild pistol shot cracks harmlessly into the snow before both men flee down the mountain track toward Penrith.",
+    "choices": [
+      {
+        "text": "Approach Earl Adrian",
+        "next": "s050"
+      }
+    ]
+  },
+  "s050": {
+    "title": "The Young Earl",
+    "art": "windsor",
+    "text": "Adrian, Earl of Windsor, lowers his riding cloak. His eyes are startlingly gentle yet fierce with intelligence. 'My mother's men grow bolder,' he says quietly. 'You risked your neck on my crag, stranger. What proof do you carry?'",
+    "choices": [
+      {
+        "text": "Present Verney letter",
+        "next": "s051",
+        "req_flag": 1
+      },
+      {
+        "text": "Show Sibylline leaf",
+        "next": "s052",
+        "req_flag": 2
+      },
+      {
+        "text": "Reveal Countess's plot",
+        "next": "s053",
+        "req_flag": 12
+      },
+      {
+        "text": "Bluff as Parliament spy",
+        "next": "death_prison"
+      }
+    ]
+  },
+  "s051": {
+    "title": "Royal Letter",
+    "art": "windsor",
+    "text": "Adrian breaks the weathered seal and reads in silence, his face paling. 'My father swore to shelter Verney's children\u2014and my mother buried it. You have honored an oath older than the Republic, Warden.'",
+    "choices": [
+      {
+        "text": "Warn of eastern plague",
+        "next": "s054",
+        "req_flag": 2
+      },
+      {
+        "text": "Ask for passage south",
+        "next": "s054"
+      }
+    ]
+  },
+  "s052": {
+    "title": "Silver Leaf",
+    "art": "windsor",
+    "text": "Adrian traces the Greek engraving on the Sibylline leaf, shuddering. 'I have seen matching fragments from Cumae. Pestilence rises in the East while Westminster squabbles over crowns. I need eyes I can trust.'",
+    "choices": [
+      {
+        "text": "Also give Verney letter",
+        "next": "s054",
+        "req_flag": 1
+      },
+      {
+        "text": "Pledge to sail south",
+        "next": "s054"
+      }
+    ]
+  },
+  "s053": {
+    "title": "Ciphered Plot",
+    "art": "windsor",
+    "text": "Adrian's jaw tightens as he scans the intercepted dispatch. 'So she means to lock me in Windsor and bend Parliament to her will. You have saved both my freedom and Perdita's household.'",
+    "choices": [
+      {
+        "text": "Swear service to Adrian",
+        "next": "s054"
+      }
+    ]
+  },
+  "s054": {
+    "title": "Mooring Field",
+    "art": "balloon",
+    "text": "In a sheltered meadow east of the crag, a silk sailing balloon strains against hemp tethers, its feathered wings catching the north gale. Adrian hands you his signet and fresh provisions. 'Windsor awaits\u2014and dark news from Greece.'",
+    "choices": [
+      {
+        "text": "Board balloon south",
+        "next": "s055",
+        "set_flag": 11
+      }
+    ]
+  },
+  "s055": {
+    "title": "Balloon Flight",
+    "art": "balloon",
+    "text": "The tethers cast off. Lake Ulswater, the beech woods, and the snow-capped Cumbrian fells shrink beneath the wicker gondola as a brisk north gale carries you south toward Windsor Castle.\n\nACT I COMPLETE. Ahead lies royal intrigue in Windsor and Westminster.",
+    "victory": false,
+    "choices": [
+      {
+        "text": "Land at Windsor Castle",
+        "next": "a2_001",
+        "day": 2,
+        "rat": -1
+      }
+    ]
+  },
+  "death_lionel": {
+    "title": "DEAD: ULSWATER",
+    "art": "death",
+    "death": true,
+    "text": "At the mention of Republic law, Lionel's eyes flash with wild hatred. Before you can draw, the shepherd boy's poaching blade finds your ribs. You bleed out on the frosted grass beside Lake Ulswater.",
+    "choices": []
+  },
+  "death_keepers": {
+    "title": "DEAD: PRESERVE",
+    "art": "death",
+    "death": true,
+    "text": "You lunge at the nearest gamekeeper, nicking his sleeve, but his partner's iron-shod staff cracks against your skull from behind. The ferns turn crimson as the fog swallows you.",
+    "choices": []
+  },
+  "death_crag": {
+    "title": "DEAD: THE CRAG",
+    "art": "death",
+    "death": true,
+    "text": "Climbing the icy Northern Crag in pitch darkness without rope was folly. Wet slate gives way beneath your boot, and you plummet into the snow-choked ravine below.",
+    "choices": []
+  },
+  "death_prison": {
+    "title": "DEAD: JAIL",
+    "art": "death",
+    "death": true,
+    "text": "Adrian sees through your lie instantly. The keepers haul you to the damp Penrith county jail, where winter fever claims you before the spring assizes.",
+    "choices": []
+  },
+  "death_lake": {
+    "title": "DEAD: ULSWATER",
+    "art": "death",
+    "death": true,
+    "text": "The autumn lake is colder than iron. Halfway to the islet your limbs lock with cramp, and the black waters of Ulswater close silently above your head.",
+    "choices": []
+  },
+  "death_marsh": {
+    "title": "DEAD: THE MIRE",
+    "art": "death",
+    "death": true,
+    "text": "Your boot slips off the submerged flagstone into sucking peat. The more you thrash in the fog, the deeper the Cumbrian mire pulls you under.",
+    "choices": []
+  },
+  "death_agents": {
+    "title": "DEAD: AMBUSH",
+    "art": "death",
+    "death": true,
+    "text": "A flash of powder lights the mist. The London agent's pistol ball punches through your cloak, leaving you face-down in the heather as hooves thunder south.",
+    "choices": []
+  },
+  "death_wounds": {
+    "title": "DEAD: WOUNDS",
+    "art": "death",
+    "death": true,
+    "text": "Your wounds fester in the damp Cumbrian chill. Unable to walk another mile, you collapse beside the milestone and never rise.",
+    "choices": []
+  },
+  "death_starve": {
+    "title": "DEAD: STARVED",
+    "art": "death",
+    "death": true,
+    "text": "Your satchel is empty. Weakened by hunger and exposure on the open fells, your strength fails before you can reach shelter.",
+    "choices": []
+  },
+  "death_plague": {
+    "title": "DEAD: PLAGUE",
+    "art": "death",
+    "death": true,
+    "text": "A sudden fever burns behind your eyes. The contagion carried from the East has claimed you before England even knows its name.",
+    "choices": []
+  },
+  "a2_001": {
+    "title": "Windsor Gate",
+    "art": "windsor",
+    "text": "The feathered balloon settles onto a misty lawn outside Windsor's Round Tower. Sentry torches flicker along the outer ward. Earl Adrian awaits inside the great hall, while messengers warn of unrest in Westminster.",
+    "choices": [
+      {
+        "text": "Enter Windsor Great Hall",
+        "next": "a2_002"
+      },
+      {
+        "text": "Visit Windsor Armorer",
+        "next": "a2_004"
+      },
+      {
+        "text": "Ride toward Westminster",
+        "next": "a2_006",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Check balloon mooring",
+        "next": "a2_008"
+      }
+    ]
+  },
+  "a2_002": {
+    "title": "Windsor Hall",
+    "art": "windsor_hall",
+    "text": "Tapestries stir in the draft as Adrian studies dispatches by candlelight. 'London is divided,' he murmurs. 'My mother's partisans hold the river stairs, and a ship from Constantinople brings grim tidings.'",
+    "choices": [
+      {
+        "text": "Present Adrian's Signet",
+        "next": "a2_003",
+        "req_flag": 11
+      },
+      {
+        "text": "Show Sibylline leaf",
+        "next": "a2_003",
+        "req_flag": 2
+      },
+      {
+        "text": "Ask for a ship east",
+        "next": "a2_005"
+      },
+      {
+        "text": "Return to Castle Gate",
+        "next": "a2_001"
+      }
+    ]
+  },
+  "a2_003": {
+    "title": "Royal Warrant",
+    "art": "windsor_hall",
+    "text": "Adrian seals a travel warrant in red wax and slips a small purse of sovereigns into your hand. 'Take passage aboard the brigantine at Gravesend. Seek what truth remains in Constantinople before the plague consumes it.'",
+    "choices": [
+      {
+        "text": "Take warrant (+3c)",
+        "next": "a2_005",
+        "coin": 3,
+        "set_flag": 17
+      },
+      {
+        "text": "Head to Westminster",
+        "next": "a2_006",
+        "coin": 3,
+        "set_flag": 17
+      }
+    ]
+  },
+  "a2_004": {
+    "title": "Castle Forge",
+    "art": "forge",
+    "text": "Hammer sparks ring in the smoky courtyard. The master armorer offers stout mail-backing and extra trail provisions for coin, though he eyes you sharply.",
+    "choices": [
+      {
+        "text": "Buy rations (+3FD, 2c)",
+        "next": "a2_004",
+        "coin": -2,
+        "rat": 3,
+        "req_coin": 2
+      },
+      {
+        "text": "Patch armor (+3HP, 2c)",
+        "next": "a2_004",
+        "coin": -2,
+        "hp": 3,
+        "req_coin": 2
+      },
+      {
+        "text": "Back to Windsor Gate",
+        "next": "a2_001"
+      }
+    ]
+  },
+  "a2_005": {
+    "title": "Thames Quay",
+    "art": "westminster",
+    "text": "Fog rolls off the Thames past moored barges and creaking rigging. A weathered captain eyes the eastern horizon. 'The Bosporus is aflame and choked with fever. Only a sworn envoy boards my brigantine tonight.'",
+    "choices": [
+      {
+        "text": "Sail east (Warrant)",
+        "next": "a2_009",
+        "req_flag": 17,
+        "day": 2,
+        "rat": -1
+      },
+      {
+        "text": "Board by force",
+        "next": "death_thames"
+      },
+      {
+        "text": "Return to Windsor Gate",
+        "next": "a2_001"
+      }
+    ]
+  },
+  "a2_006": {
+    "title": "Westminster",
+    "art": "parliament",
+    "text": "Crowds murmur beneath grey stone arches as couriers gallop through mud. A hooded informant beckons from an alley with news of the Countess's guards.",
+    "choices": [
+      {
+        "text": "Hear informant (2c)",
+        "next": "a2_007",
+        "coin": -2,
+        "req_coin": 2,
+        "set_flag": 17
+      },
+      {
+        "text": "Argue with guards",
+        "next": "death_westminster"
+      },
+      {
+        "text": "Return to Windsor Gate",
+        "next": "a2_001",
+        "day": 1,
+        "rat": -1
+      }
+    ]
+  },
+  "a2_007": {
+    "title": "Dark Alley",
+    "art": "alley",
+    "text": "'The brigantine for Greece waits at the lower quay,' the informant whispers. 'Keep your tonic close\u2014the ships coming back from the East carry death in their holds.'",
+    "choices": [
+      {
+        "text": "Head to Thames Quay",
+        "next": "a2_005"
+      },
+      {
+        "text": "Return to Windsor Gate",
+        "next": "a2_001"
+      }
+    ]
+  },
+  "a2_008": {
+    "title": "Mooring Field",
+    "art": "balloon",
+    "text": "The feathered balloon rocks gently on its ropes as night deepens over the Thames valley. A lone sentry patrols the fence line.",
+    "choices": [
+      {
+        "text": "Walk to Windsor Gate",
+        "next": "a2_001"
+      },
+      {
+        "text": "Head to Thames Quay",
+        "next": "a2_005",
+        "day": 1,
+        "rat": -1
+      }
+    ]
+  },
+  "death_thames": {
+    "title": "DEAD: THAMES",
+    "art": "death",
+    "death": true,
+    "text": "Deckhands and dock watchmen overwhelm you on the slick gangplank. You slip between the hulls into the freezing Thames and are swept under.",
+    "choices": []
+  },
+  "death_westminster": {
+    "title": "DEAD: LONDON",
+    "art": "death",
+    "death": true,
+    "text": "Halberds cross before you in the crowded street. A scuffle turns lethal in the fog, and you fall cobblestones from the river stairs.",
+    "choices": []
+  },
+  "a3_001": {
+    "title": "Bosporus Shore",
+    "art": "constantinople",
+    "text": "Crimson smoke stains the twilight above Constantinople. Domes and minarets rise behind breached walls while siege trenches scar the hills and campfires smolder in the gloom.",
+    "choices": [
+      {
+        "text": "Advance to trenches",
+        "next": "a3_002",
+        "day": 1,
+        "rat": -1
+      },
+      {
+        "text": "Visit field lazaretto",
+        "next": "a3_006"
+      },
+      {
+        "text": "Scavenge supply dump",
+        "next": "a3_004",
+        "forbid_flag": 18
+      },
+      {
+        "text": "Drink foul well water",
+        "next": "death_bosporus"
+      }
+    ]
+  },
+  "a3_002": {
+    "title": "Siege Trenches",
+    "art": "trenches",
+    "text": "Exhausted sentries huddle beside timber parapets as ash drifts down like snow. A wounded scholar clutches a bundle of charred Greek scrolls near a brazier.",
+    "choices": [
+      {
+        "text": "Speak with scholar",
+        "next": "a3_003"
+      },
+      {
+        "text": "Slip into Grand Bazaar",
+        "next": "a3_007"
+      },
+      {
+        "text": "Push toward the gate",
+        "next": "a3_005",
+        "ward": -2
+      },
+      {
+        "text": "Pull back to shore",
+        "next": "a3_001"
+      }
+    ]
+  },
+  "a3_003": {
+    "title": "Broken Scrolls",
+    "art": "trenches",
+    "text": "'The Sibyl's words were scattered across the western sea,' the scholar whispers through dry lips. 'Beyond the burning walls, a path leads toward Cumae's cavern for those who bear the leaf.'",
+    "choices": [
+      {
+        "text": "Take Sibyl clue",
+        "next": "a3_005",
+        "set_flag": 19
+      },
+      {
+        "text": "Offer tonic (+Ward)",
+        "next": "a3_005",
+        "req_flag": 6,
+        "ward": 2,
+        "set_flag": 19
+      }
+    ]
+  },
+  "a3_004": {
+    "title": "Abandoned Camp",
+    "art": "trenches",
+    "text": "Among splintered crates you salvage hardtack rations and a silver coin before stray embers force you back.",
+    "choices": [
+      {
+        "text": "Pocket loot (+2FD,1c)",
+        "next": "a3_001",
+        "rat": 2,
+        "coin": 1,
+        "set_flag": 18,
+        "forbid_flag": 18
+      },
+      {
+        "text": "Pull back to shore",
+        "next": "a3_001"
+      }
+    ]
+  },
+  "a3_005": {
+    "title": "Breached Wall",
+    "art": "trenches",
+    "text": "Heat and smoke billow through a shattered gatehouse. Beyond the ruins, a coastal galley prepares to run west toward Italy under cover of dark.",
+    "choices": [
+      {
+        "text": "Slip to Golden Horn",
+        "next": "a3_009"
+      },
+      {
+        "text": "Linger in ash (-3WD)",
+        "next": "a3_002",
+        "ward": -3
+      }
+    ]
+  },
+  "death_bosporus": {
+    "title": "DEAD: FEVER",
+    "art": "death",
+    "death": true,
+    "text": "The tainted water burns like fire within hours. Fever claims you beside the smoking trenches before dawn breaks over the Bosporus.",
+    "choices": []
+  },
+  "a4_001": {
+    "title": "Cavern Mouth",
+    "art": "sibyl_cave",
+    "text": "Bramble-veiled stone arches open into a vast subterranean dome. A pale shaft of light falls from an oculus above a carved Grecian couch and a glowing brazier.",
+    "choices": [
+      {
+        "text": "Approach the brazier",
+        "next": "a4_002"
+      },
+      {
+        "text": "Inspect the stone couch",
+        "next": "a4_003"
+      },
+      {
+        "text": "Step into deep shadow",
+        "next": "death_cavern"
+      }
+    ]
+  },
+  "a4_002": {
+    "title": "Sibyl Leaves",
+    "art": "sanctum",
+    "text": "Inscribed leaves rustle across the flagstones as warm firelight dances on ancient pillars. The final prophecy of survival and winter's end lies clear before you.",
+    "choices": [
+      {
+        "text": "Claim the prophecy",
+        "next": "a4_004",
+        "set_flag": 20
+      }
+    ]
+  },
+  "a4_003": {
+    "title": "Ancient Couch",
+    "art": "sibyl_cave",
+    "text": "Carved stone and scattered scrolls rest beneath the brambles. A faint warmth lingers near the center of the chamber.",
+    "choices": [
+      {
+        "text": "Read leaves by fire",
+        "next": "a4_002"
+      },
+      {
+        "text": "Return to cavern mouth",
+        "next": "a4_001"
+      }
+    ]
+  },
+  "a4_004": {
+    "title": "Sibyl's Truth",
+    "art": "dawn_shore",
+    "text": "With the Sibylline leaves gathered and your journey across fells, throne, and plague-ridden sea complete, you carry the final chronicle home.\n\nCOMPLETE CAMPAIGN VICTORY.",
+    "victory": true,
+    "choices": []
+  },
+  "death_cavern": {
+    "title": "DEAD: ABYSS",
+    "art": "death",
+    "death": true,
+    "text": "Beyond the circle of firelight the stone floor drops into pitch-black fissures. You vanish into the quiet depths below Cumae.",
+    "choices": []
+  },
+  "a2_009": {
+    "title": "Open Sea",
+    "art": "open_sea",
+    "text": "Black Mediterranean swells crash across the brigantine's deck as wind howls through the canvas. A brass lantern swings wildly from the mainmast while fever whispers below decks.",
+    "choices": [
+      {
+        "text": "Stand night watch (-1HP)",
+        "next": "a3_001",
+        "hp": -1,
+        "ward": 1,
+        "day": 2,
+        "rat": -1
+      },
+      {
+        "text": "Tend fevered crew (-1WD)",
+        "next": "a3_001",
+        "ward": -1,
+        "coin": 2,
+        "day": 2
+      },
+      {
+        "text": "Share tonic (+2WD)",
+        "next": "a3_001",
+        "req_flag": 6,
+        "ward": 2,
+        "day": 2,
+        "rat": -1
+      }
+    ]
+  },
+  "a3_006": {
+    "title": "Lazaretto",
+    "art": "lazaretto",
+    "text": "Inside the canvas quarantine tent, an herb brazier crackles beside rows of straw cots. An exhausted Greek physician sorts glass phials by lantern light.",
+    "choices": [
+      {
+        "text": "Herb draught (+3WD,1c)",
+        "next": "a3_006",
+        "req_coin": 1,
+        "coin": -1,
+        "ward": 3,
+        "forbid_flag": 21,
+        "set_flag": 21
+      },
+      {
+        "text": "Bind wounds (+3HP,1c)",
+        "next": "a3_006",
+        "req_coin": 1,
+        "coin": -1,
+        "hp": 3,
+        "forbid_flag": 22,
+        "set_flag": 22
+      },
+      {
+        "text": "Return to Bosporus",
+        "next": "a3_001"
+      }
+    ]
+  },
+  "a3_007": {
+    "title": "Grand Bazaar",
+    "art": "bazaar",
+    "text": "Smoke drifts beneath vaulted stone domes and overturned silk stalls. Embers glow in the ash, and a mossy stairwell descends into an echoing cistern below.",
+    "choices": [
+      {
+        "text": "Search stalls (+3c,1FD)",
+        "next": "a3_007",
+        "coin": 3,
+        "rat": 1,
+        "forbid_flag": 23,
+        "set_flag": 23
+      },
+      {
+        "text": "Descend to Cistern",
+        "next": "a3_008"
+      },
+      {
+        "text": "Return to trenches",
+        "next": "a3_002"
+      }
+    ]
+  },
+  "a3_008": {
+    "title": "Basilica Cistern",
+    "art": "cistern",
+    "text": "Ancient marble columns rise from ink-black water beneath brick vaults. A torchlit wooden walkway leads toward a secret sea-gate on the Golden Horn.",
+    "choices": [
+      {
+        "text": "Follow walkway to pier",
+        "next": "a3_009",
+        "ward": 1
+      },
+      {
+        "text": "Clear spring (+2HP,+1WD)",
+        "next": "a3_008",
+        "hp": 2,
+        "ward": 1,
+        "forbid_flag": 24,
+        "set_flag": 24
+      },
+      {
+        "text": "Climb back to Bazaar",
+        "next": "a3_007"
+      }
+    ]
+  },
+  "a3_009": {
+    "title": "Golden Horn",
+    "art": "galley",
+    "text": "Firelight shimmers across dark harbor water below burning domes. A sleek coastal galley waits at the stone quay, oars shipped for a midnight dash west to Italy.",
+    "choices": [
+      {
+        "text": "Sail west (-1FD, 3d)",
+        "next": "a4_000",
+        "day": 3,
+        "rat": -1
+      },
+      {
+        "text": "Bribe crew (2c, fast)",
+        "next": "a4_000",
+        "req_coin": 2,
+        "coin": -2,
+        "day": 2
+      },
+      {
+        "text": "Back to Breached Wall",
+        "next": "a3_005"
+      }
+    ]
+  },
+  "a4_000": {
+    "title": "Cumaean Cliffs",
+    "art": "bay_naples",
+    "text": "Golden twilight crowns weathered Greek columns above the Bay of Naples. Below the cypress trees, a lantern marks the stone steps descending into the Sibyl's Cavern.",
+    "choices": [
+      {
+        "text": "Enter Sibyl's Cavern",
+        "next": "a4_001"
+      },
+      {
+        "text": "Search temple (+2WD)",
+        "next": "a4_000",
+        "ward": 2,
+        "forbid_flag": 25,
+        "set_flag": 25
+      },
+      {
+        "text": "Rest by cliff (+2HP)",
+        "next": "a4_000",
+        "hp": 2,
+        "rat": -1,
+        "forbid_flag": 26,
+        "set_flag": 26
+      }
+    ]
+  }
+}

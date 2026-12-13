@@ -1,0 +1,11 @@
+{
+  "title": "Shore Lanterns",
+  "art": "chapel",
+  "text": "Far across the water, two sharp lantern beams sweep the boathouse\u2014the Countess's riders are searching the shore. You wait in silence until the lights turn south toward Penrith, then slip back across the lake.",
+  "choices": [
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

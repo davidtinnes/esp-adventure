@@ -1,0 +1,17 @@
+{
+  "title": "Verney Seal",
+  "art": "cottage",
+  "text": "Perdita pockets the silver without smiling and fetches a yellowed, unsealed testamentary letter addressed to the late King. 'Our father's ruin is written there,' she says softly. 'Take this rusted key too\u2014it opens the Drowned Chapel.'",
+  "choices": [
+    {
+      "text": "Take letter & key",
+      "next": "s024",
+      "set_flag": 9
+    },
+    {
+      "text": "Ask where Lionel went",
+      "next": "s025",
+      "set_flag": 9
+    }
+  ]
+}

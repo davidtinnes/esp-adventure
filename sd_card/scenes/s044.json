@@ -1,0 +1,19 @@
+{
+  "title": "The High Cairn",
+  "art": "crag",
+  "text": "You crest the icy ridge as pale gold breaks over the eastern fells. Below, Lake Ulswater gleams like hammered pewter. A narrow ridge leads to the Summit Overlook, where voices carry on the wind.",
+  "choices": [
+    {
+      "text": "Approach the Overlook",
+      "next": "s045"
+    },
+    {
+      "text": "Scout the rocks first",
+      "next": "s046"
+    },
+    {
+      "text": "Climb back down",
+      "next": "hub_shore"
+    }
+  ]
+}

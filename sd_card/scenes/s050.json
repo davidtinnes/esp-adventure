@@ -1,0 +1,26 @@
+{
+  "title": "The Young Earl",
+  "art": "windsor",
+  "text": "Adrian, Earl of Windsor, lowers his riding cloak. His eyes are startlingly gentle yet fierce with intelligence. 'My mother's men grow bolder,' he says quietly. 'You risked your neck on my crag, stranger. What proof do you carry?'",
+  "choices": [
+    {
+      "text": "Present Verney letter",
+      "next": "s051",
+      "req_flag": 1
+    },
+    {
+      "text": "Show Sibylline leaf",
+      "next": "s052",
+      "req_flag": 2
+    },
+    {
+      "text": "Reveal Countess's plot",
+      "next": "s053",
+      "req_flag": 12
+    },
+    {
+      "text": "Bluff as Parliament spy",
+      "next": "death_prison"
+    }
+  ]
+}

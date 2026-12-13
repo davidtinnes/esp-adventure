@@ -1,0 +1,26 @@
+{
+  "title": "Cumaean Cliffs",
+  "art": "bay_naples",
+  "text": "Golden twilight crowns weathered Greek columns above the Bay of Naples. Below the cypress trees, a lantern marks the stone steps descending into the Sibyl's Cavern.",
+  "choices": [
+    {
+      "text": "Enter Sibyl's Cavern",
+      "next": "a4_001"
+    },
+    {
+      "text": "Search temple (+2WD)",
+      "next": "a4_000",
+      "ward": 2,
+      "forbid_flag": 25,
+      "set_flag": 25
+    },
+    {
+      "text": "Rest by cliff (+2HP)",
+      "next": "a4_000",
+      "hp": 2,
+      "rat": -1,
+      "forbid_flag": 26,
+      "set_flag": 26
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Frosty Camp",
+  "art": "crag",
+  "text": "Huddled beneath an overhang, you chew dry oatcake while sleet hisses across the scree. Without a lantern or fire, the bitter chill steals into your lungs, yet by dawn the slate ledge is clear to read.",
+  "choices": [
+    {
+      "text": "Warm by Lantern (safe)",
+      "next": "s044",
+      "req_flag": 4
+    },
+    {
+      "text": "Ascend at dawn (-2HP)",
+      "next": "s044",
+      "hp": -2
+    },
+    {
+      "text": "Descend back to shore",
+      "next": "hub_shore"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "London Agents",
+  "art": "peddler",
+  "text": "Pressed behind the rain barrel, you hear the taller rider hiss: 'The Countess wants the boy brought south in chains if need be. Check the Drowned Chapel at midnight\u2014old Verney hid papers there.' One boot turns toward the yard.",
+  "choices": [
+    {
+      "text": "Slip inside quietly",
+      "next": "s010",
+      "set_flag": 12
+    },
+    {
+      "text": "Confront them now",
+      "next": "death_agents"
+    }
+  ]
+}

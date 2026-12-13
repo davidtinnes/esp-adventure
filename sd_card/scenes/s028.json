@@ -1,0 +1,23 @@
+{
+  "title": "Royal Preserve",
+  "art": "preserves",
+  "text": "Tall oak palings enclose the Earl's misty deer park. Inside, silver birches drip with cold fog. You spot fresh snare-wire near a thicket, a lantern bobbing near the old Keeper's Lodge, and shouting deeper in the glen.",
+  "choices": [
+    {
+      "text": "Follow the shouting",
+      "next": "s029"
+    },
+    {
+      "text": "Sneak to Keeper Lodge",
+      "next": "s032"
+    },
+    {
+      "text": "Check poaching snares",
+      "next": "s034"
+    },
+    {
+      "text": "Slip back to Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

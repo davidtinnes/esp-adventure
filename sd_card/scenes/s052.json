@@ -1,0 +1,16 @@
+{
+  "title": "Silver Leaf",
+  "art": "windsor",
+  "text": "Adrian traces the Greek engraving on the Sibylline leaf, shuddering. 'I have seen matching fragments from Cumae. Pestilence rises in the East while Westminster squabbles over crowns. I need eyes I can trust.'",
+  "choices": [
+    {
+      "text": "Also give Verney letter",
+      "next": "s054",
+      "req_flag": 1
+    },
+    {
+      "text": "Pledge to sail south",
+      "next": "s054"
+    }
+  ]
+}

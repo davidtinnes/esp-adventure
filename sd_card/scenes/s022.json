@@ -1,0 +1,16 @@
+{
+  "title": "Broken Bread",
+  "art": "cottage",
+  "text": "Perdita's stern posture softens as she takes the oatcakes. Even Lionel lowers his blade. 'Winter comes early to Cumberland,' she murmurs. 'If you seek our father's letter to the King, I'll trust you with it\u2014for a promise to protect Lionel.'",
+  "choices": [
+    {
+      "text": "Swear to aid Lionel",
+      "next": "s021",
+      "set_flag": 1
+    },
+    {
+      "text": "Ask about the preserves",
+      "next": "s023"
+    }
+  ]
+}

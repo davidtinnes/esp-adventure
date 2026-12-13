@@ -1,0 +1,15 @@
+{
+  "title": "Dark Alley",
+  "art": "alley",
+  "text": "'The brigantine for Greece waits at the lower quay,' the informant whispers. 'Keep your tonic close\u2014the ships coming back from the East carry death in their holds.'",
+  "choices": [
+    {
+      "text": "Head to Thames Quay",
+      "next": "a2_005"
+    },
+    {
+      "text": "Return to Windsor Gate",
+      "next": "a2_001"
+    }
+  ]
+}

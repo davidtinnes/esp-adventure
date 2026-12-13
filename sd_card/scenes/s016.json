@@ -1,0 +1,12 @@
+{
+  "title": "Grateful Soul",
+  "art": "constantinople",
+  "text": "The sailor drinks the camphor vinegar greedily, his trembling easing. Tears cut tracks through his grime. 'God bless you, Warden. Take the silver leaf and my last three shillings\u2014and beware the grey-coated men from London!'",
+  "choices": [
+    {
+      "text": "Return to the taproom",
+      "next": "s010",
+      "set_flag": 7
+    }
+  ]
+}

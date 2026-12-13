@@ -1,0 +1,19 @@
+{
+  "title": "Abandoned Camp",
+  "art": "trenches",
+  "text": "Among splintered crates you salvage hardtack rations and a silver coin before stray embers force you back.",
+  "choices": [
+    {
+      "text": "Pocket loot (+2FD,1c)",
+      "next": "a3_001",
+      "rat": 2,
+      "coin": 1,
+      "set_flag": 18,
+      "forbid_flag": 18
+    },
+    {
+      "text": "Pull back to shore",
+      "next": "a3_001"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Cottage Hearth",
+  "art": "cottage",
+  "text": "Before you leave, Perdita glances nervously toward the eastern ridge. 'Lionel slipped into the Royal Preserves an hour ago to check his snares. The keepers doubled their patrols today. If they catch him, he'll hang.'",
+  "choices": [
+    {
+      "text": "Go help Lionel now",
+      "next": "s028",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Head for Northern Crag",
+      "next": "s003"
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

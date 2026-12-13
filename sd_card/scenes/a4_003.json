@@ -1,0 +1,15 @@
+{
+  "title": "Ancient Couch",
+  "art": "sibyl_cave",
+  "text": "Carved stone and scattered scrolls rest beneath the brambles. A faint warmth lingers near the center of the chamber.",
+  "choices": [
+    {
+      "text": "Read leaves by fire",
+      "next": "a4_002"
+    },
+    {
+      "text": "Return to cavern mouth",
+      "next": "a4_001"
+    }
+  ]
+}

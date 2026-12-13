@@ -1,0 +1,23 @@
+{
+  "title": "Fellsman's Inn",
+  "art": "inn",
+  "text": "Peat smoke and roasted barley warm the low-beamed taproom. The innkeeper wipes pewter mugs behind the oak bar. In the corner, a feverish sailor from Constantinople clutches a tin box. Outside, an apothecary's cart stands in the yard.",
+  "choices": [
+    {
+      "text": "Trade with innkeeper",
+      "next": "s011"
+    },
+    {
+      "text": "Talk to eastern sailor",
+      "next": "s012"
+    },
+    {
+      "text": "Visit apothecary cart",
+      "next": "s014"
+    },
+    {
+      "text": "Leave for Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "North Trail",
+  "art": "crag",
+  "text": "The northern road splits at a weathered milestone. The steep slate path climbs toward the icy Northern Crag; a muddy track winds back down to the sunken boathouse and the marsh causeway.",
+  "choices": [
+    {
+      "text": "Ascend Northern Crag",
+      "next": "s042",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Check sunken boathouse",
+      "next": "s002"
+    },
+    {
+      "text": "Cross marsh causeway",
+      "next": "s005",
+      "day": 1,
+      "rat": -1
+    },
+    {
+      "text": "Return to Ulswater",
+      "next": "hub_shore"
+    }
+  ]
+}

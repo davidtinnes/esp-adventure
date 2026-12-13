@@ -1,0 +1,13 @@
+{
+  "title": "Rusted Iron",
+  "art": "chapel",
+  "text": "The iron bars snap with a shriek, slicing your palm (-3HP). Reaching inside, you retrieve three tarnished shillings and a damp dispatch naming the Countess's agents in Penrith.",
+  "choices": [
+    {
+      "text": "Pocket coin & dispatch",
+      "next": "s041",
+      "coin": 3,
+      "set_flag": 12
+    }
+  ]
+}
