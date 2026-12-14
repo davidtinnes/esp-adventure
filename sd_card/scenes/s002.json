@@ -6,7 +6,7 @@
     {
       "text": "Search jetty debris",
       "next": "s004",
-      "set_flag": 16
+      "forbid_flag": 10
     },
     {
       "text": "Row to islet (Oars)",

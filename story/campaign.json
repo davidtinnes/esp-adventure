@@ -61,7 +61,7 @@
       {
         "text": "Search jetty debris",
         "next": "s004",
-        "set_flag": 16
+        "forbid_flag": 10
       },
       {
         "text": "Row to islet (Oars)",
@@ -117,7 +117,7 @@
         "next": "s002",
         "hp": -1,
         "set_flag": 10,
-        "forbid_flag": 16
+        "forbid_flag": 10
       },
       {
         "text": "Leave it and step back",
@@ -562,13 +562,15 @@
         "next": "s033",
         "rat": -1,
         "req_rat": 1,
-        "set_flag": 13
+        "set_flag": 13,
+        "forbid_flag": 13
       },
       {
         "text": "Climb in quietly (-2HP)",
         "next": "s033",
         "hp": -2,
-        "set_flag": 13
+        "set_flag": 13,
+        "forbid_flag": 13
       },
       {
         "text": "Leave before guards come",
@@ -584,15 +586,13 @@
       {
         "text": "Take Keeper Pass",
         "next": "s028",
-        "set_flag": 3,
-        "forbid_flag": 13
+        "set_flag": 3
       },
       {
         "text": "Grab Lantern & 2 coin",
         "next": "s028",
         "coin": 2,
-        "set_flag": 4,
-        "forbid_flag": 13
+        "set_flag": 4
       },
       {
         "text": "Slip into the bracken",

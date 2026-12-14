@@ -8,7 +8,7 @@
       "next": "s002",
       "hp": -1,
       "set_flag": 10,
-      "forbid_flag": 16
+      "forbid_flag": 10
     },
     {
       "text": "Leave it and step back",

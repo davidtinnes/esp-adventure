@@ -8,13 +8,15 @@
       "next": "s033",
       "rat": -1,
       "req_rat": 1,
-      "set_flag": 13
+      "set_flag": 13,
+      "forbid_flag": 13
     },
     {
       "text": "Climb in quietly (-2HP)",
       "next": "s033",
       "hp": -2,
-      "set_flag": 13
+      "set_flag": 13,
+      "forbid_flag": 13
     },
     {
       "text": "Leave before guards come",
