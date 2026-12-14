@@ -5,7 +5,8 @@
   "choices": [
     {
       "text": "Follow the shouting",
-      "next": "s029"
+      "next": "s029",
+      "forbid_flag": 5
     },
     {
       "text": "Sneak to Keeper Lodge",

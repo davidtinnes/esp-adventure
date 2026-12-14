@@ -6,12 +6,14 @@
     {
       "text": "Present Adrian's Signet",
       "next": "a2_003",
-      "req_flag": 11
+      "req_flag": 11,
+      "forbid_flag": 17
     },
     {
       "text": "Show Sibylline leaf",
       "next": "a2_003",
-      "req_flag": 2
+      "req_flag": 2,
+      "forbid_flag": 17
     },
     {
       "text": "Ask for a ship east",

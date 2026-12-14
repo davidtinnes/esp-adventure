@@ -219,7 +219,8 @@
         "next": "s013",
         "coin": -2,
         "req_coin": 2,
-        "set_flag": 2
+        "set_flag": 2,
+        "forbid_flag": 2
       },
       {
         "text": "Share his cup for lore",
@@ -232,7 +233,8 @@
         "next": "s016",
         "req_flag": 6,
         "coin": 3,
-        "set_flag": 2
+        "set_flag": 2,
+        "forbid_flag": 2
       },
       {
         "text": "Keep your distance",
@@ -274,14 +276,16 @@
         "next": "s014",
         "coin": -2,
         "req_coin": 2,
-        "set_flag": 8
+        "set_flag": 8,
+        "forbid_flag": 8
       },
       {
         "text": "Buy Storm Lantern (3c)",
         "next": "s014",
         "coin": -3,
         "req_coin": 3,
-        "set_flag": 4
+        "set_flag": 4,
+        "forbid_flag": 4
       },
       {
         "text": "Back to Fellsman's Inn",
@@ -342,13 +346,15 @@
         "next": "s021",
         "coin": -2,
         "req_coin": 2,
-        "set_flag": 1
+        "set_flag": 1,
+        "forbid_flag": 1
       },
       {
         "text": "Share 1 ration politely",
         "next": "s022",
         "rat": -1,
-        "req_rat": 1
+        "req_rat": 1,
+        "forbid_flag": 1
       },
       {
         "text": "Demand it by law",
@@ -403,13 +409,15 @@
         "next": "s021",
         "coin": -2,
         "req_coin": 2,
-        "set_flag": 1
+        "set_flag": 1,
+        "forbid_flag": 1
       },
       {
         "text": "Share 1 ration (-1FD)",
         "next": "s022",
         "rat": -1,
-        "req_rat": 1
+        "req_rat": 1,
+        "forbid_flag": 1
       },
       {
         "text": "Head into Preserves",
@@ -472,7 +480,8 @@
     "choices": [
       {
         "text": "Follow the shouting",
-        "next": "s029"
+        "next": "s029",
+        "forbid_flag": 5
       },
       {
         "text": "Sneak to Keeper Lodge",
@@ -661,16 +670,22 @@
       {
         "text": "Unlock grate (Key)",
         "next": "s038",
-        "req_flag": 9
+        "req_flag": 9,
+        "set_flag": 16,
+        "forbid_flag": 16
       },
       {
         "text": "Force the rusted grate",
         "next": "s039",
-        "hp": -3
+        "hp": -3,
+        "set_flag": 16,
+        "forbid_flag": 16
       },
       {
         "text": "Read the floating verse",
-        "next": "s040"
+        "next": "s040",
+        "set_flag": 27,
+        "forbid_flag": 27
       },
       {
         "text": "Leave the eerie islet",
@@ -1077,12 +1092,14 @@
       {
         "text": "Present Adrian's Signet",
         "next": "a2_003",
-        "req_flag": 11
+        "req_flag": 11,
+        "forbid_flag": 17
       },
       {
         "text": "Show Sibylline leaf",
         "next": "a2_003",
-        "req_flag": 2
+        "req_flag": 2,
+        "forbid_flag": 17
       },
       {
         "text": "Ask for a ship east",
@@ -1263,7 +1280,8 @@
     "choices": [
       {
         "text": "Speak with scholar",
-        "next": "a3_003"
+        "next": "a3_003",
+        "forbid_flag": 19
       },
       {
         "text": "Slip into Grand Bazaar",
@@ -1484,14 +1502,13 @@
     ]
   },
   "a3_008": {
-    "title": "Basilica Cistern",
+    "title": "Sunken Cistern",
     "art": "cistern",
     "text": "Ancient marble columns rise from ink-black water beneath brick vaults. A torchlit wooden walkway leads toward a secret sea-gate on the Golden Horn.",
     "choices": [
       {
         "text": "Follow walkway to pier",
-        "next": "a3_009",
-        "ward": 1
+        "next": "a3_009"
       },
       {
         "text": "Clear spring (+2HP,+1WD)",

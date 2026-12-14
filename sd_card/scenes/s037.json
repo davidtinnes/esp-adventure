@@ -6,16 +6,22 @@
     {
       "text": "Unlock grate (Key)",
       "next": "s038",
-      "req_flag": 9
+      "req_flag": 9,
+      "set_flag": 16,
+      "forbid_flag": 16
     },
     {
       "text": "Force the rusted grate",
       "next": "s039",
-      "hp": -3
+      "hp": -3,
+      "set_flag": 16,
+      "forbid_flag": 16
     },
     {
       "text": "Read the floating verse",
-      "next": "s040"
+      "next": "s040",
+      "set_flag": 27,
+      "forbid_flag": 27
     },
     {
       "text": "Leave the eerie islet",

@@ -16,14 +16,16 @@
       "next": "s014",
       "coin": -2,
       "req_coin": 2,
-      "set_flag": 8
+      "set_flag": 8,
+      "forbid_flag": 8
     },
     {
       "text": "Buy Storm Lantern (3c)",
       "next": "s014",
       "coin": -3,
       "req_coin": 3,
-      "set_flag": 4
+      "set_flag": 4,
+      "forbid_flag": 4
     },
     {
       "text": "Back to Fellsman's Inn",

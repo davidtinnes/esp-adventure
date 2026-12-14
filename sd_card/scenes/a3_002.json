@@ -5,7 +5,8 @@
   "choices": [
     {
       "text": "Speak with scholar",
-      "next": "a3_003"
+      "next": "a3_003",
+      "forbid_flag": 19
     },
     {
       "text": "Slip into Grand Bazaar",
