@@ -8,7 +8,7 @@
 #define INVERT_DISPLAY true    // Flip to false if black becomes bright white
 #define TFT_BL_PIN     21
 #define SD_CS_PIN      5
-#define AUDIO_PIN      26      // Built-in DAC/amp JST header
+#define AUDIO_PIN      22      // 22 = KY-006 Signal (S) on CN1/P3 | 26 = 2-pin speaker on SPEAK
 
 // XPT2046 Touch (bit-banged so it never conflicts with HSPI/VSPI)
 #define XPT2046_IRQ    36
@@ -64,6 +64,7 @@ struct GameState {
   int ward;
   int day;
   uint32_t flags;
+  uint32_t heardCues;   // Bitmask: tracks which one-shot songs have already played this run
   uint32_t runCount;
   bool activeRun;
 } state;
@@ -91,15 +92,204 @@ int textPage = 0;
 int totalPages = 1;
 String pages[6];
 
-// --- AUDIO STINGERS ---
-void playTone(int freq, int ms) {
-  tone(AUDIO_PIN, freq, ms);
+// --- 80'S RETRO ONE-SHOT SCENE CUES (3-4.5s, PLAY ONCE PER RUN) ---
+struct Note {
+  uint16_t freq;  // 0 = rest
+  uint16_t ms;
+};
+
+// Cue 0: Ulswater Shore & Fells (~3.7s — moody C64 dark-fantasy arpeggio)
+const Note CUE_FELLS[] = {
+  {587,170}, {698,170}, {880,170}, {1175,340}, {1047,170}, {880,170}, {698,320}, {0,120},
+  {523,170}, {659,170}, {784,170}, {1047,340}, {988,170},  {880,170}, {587,520}, {0,60}
+};
+
+// Cue 1: Sunken Boathouse & Jetty (~3.6s — minor-key misty lake motif)
+const Note CUE_BOATHOUSE[] = {
+  {494,220}, {587,220}, {740,260}, {659,220}, {587,320}, {0,120},
+  {440,220}, {523,220}, {659,260}, {587,220}, {494,540}, {0,60}
+};
+
+// Cue 2: Perdita's Cottage Hearth (~3.5s — gentle 80's folk-synth)
+const Note CUE_COTTAGE[] = {
+  {659,180}, {784,180}, {880,260}, {784,180}, {659,180}, {587,300}, {0,100},
+  {659,180}, {784,180}, {1047,260},{988,180}, {880,180}, {784,480}, {0,60}
+};
+
+// Cue 3: Fellsman's Inn & Peddler's Cart (~3.4s — warm 80's RPG tavern jig)
+const Note CUE_INN[] = {
+  {784,150}, {988,150}, {1175,220}, {988,150}, {1319,220}, {1175,150}, {988,220}, {0,100},
+  {880,150}, {1047,150},{1319,220}, {1175,150},{988,150},  {880,150},  {784,460}, {0,60}
+};
+
+// Cue 4: Royal Preserves & Poacher's Hollow (~3.5s — creeping stealth bass/synth)
+const Note CUE_PRESERVES[] = {
+  {523,190}, {0,60},  {622,190}, {0,60},  {784,250}, {740,190}, {622,250}, {0,130},
+  {587,190}, {0,60},  {698,190}, {0,60},  {880,250}, {831,190}, {523,500}, {0,60}
+};
+
+// Cue 5: Marsh Causeway (~3.8s — eerie chromatic bog shimmer)
+const Note CUE_MARSH[] = {
+  {554,240}, {523,240}, {494,320}, {0,120}, {622,240}, {587,240}, {554,320}, {0,120},
+  {494,220}, {523,220}, {554,260}, {466,620}, {0,60}
+};
+
+// Cue 6: Drowned Chapel (~4.0s — haunting 80's cathedral organ)
+const Note CUE_CHAPEL[] = {
+  {587,280}, {880,280}, {831,260}, {698,320}, {0,120},
+  {659,280}, {988,280}, {932,260}, {880,300}, {587,640}, {0,60}
+};
+
+// Cue 7: Northern Crag & Ridge Ambush (~3.4s — fast 80's action/battle pulse)
+const Note CUE_AMBUSH[] = {
+  {659,115}, {659,115}, {784,115}, {659,115}, {988,175}, {880,135}, {784,175}, {0,75},
+  {587,115}, {587,115}, {698,115}, {587,115}, {880,175}, {784,135}, {698,175}, {0,75},
+  {659,115}, {784,115}, {988,155}, {1319,420},{0,60}
+};
+
+// Cue 8: Earl Adrian's Sailing Balloon (~3.7s — soaring synth-flight arpeggio)
+const Note CUE_BALLOON[] = {
+  {659,140}, {784,140}, {988,140}, {1319,280}, {1175,140}, {1319,140}, {1568,360}, {0,120},
+  {1319,140},{1175,140},{988,140}, {1175,260}, {1319,260}, {1568,540}, {0,60}
+};
+
+// Cue 9: Windsor Castle, Great Hall & Forge (~3.8s — regal 80's adventure fanfare)
+const Note CUE_WINDSOR[] = {
+  {880,175}, {0,50},  {1047,175}, {1319,320}, {1175,175}, {1047,175}, {988,320}, {0,110},
+  {784,175}, {988,175},{1175,300},{1047,175}, {988,175},  {1319,210}, {1175,460},{0,60}
+};
+
+// Cue 10: Westminster, Parliament & Dark Alley (~3.6s — 80's noir mystery synth)
+const Note CUE_LONDON[] = {
+  {659,200}, {784,160}, {932,260}, {880,200}, {784,260}, {0,120},
+  {622,200}, {740,160}, {880,260}, {784,200}, {659,540}, {0,60}
+};
+
+// Cue 11: Open Sea & Golden Horn Galley (~3.6s — rolling high-seas synth)
+const Note CUE_SEA[] = {
+  {587,160}, {784,160}, {988,240}, {880,160}, {784,160}, {659,240}, {0,100},
+  {784,160}, {988,160}, {1175,240},{1047,160},{988,160}, {1175,200}, {1319,480}, {0,60}
+};
+
+// Cue 12: Siege of Constantinople, Trenches & Bazaar (~3.8s — Phrygian Eastern siege)
+const Note CUE_SIEGE[] = {
+  {659,160}, {698,160}, {831,240}, {698,160}, {659,160}, {587,240}, {0,100},
+  {659,150}, {698,150}, {831,180}, {880,180}, {1047,260},{831,200}, {698,200}, {659,520}, {0,60}
+};
+
+// Cue 13: Field Lazaretto & Sunken Cistern (~3.9s — somber echoing drip/chime)
+const Note CUE_CISTERN[] = {
+  {880,240}, {0,140}, {659,240}, {0,140}, {784,260}, {698,260}, {659,360}, {0,160},
+  {587,240}, {0,120}, {523,260}, {440,620}, {0,60}
+};
+
+// Cue 14: Cumaean Cliffs, Sibyl's Cavern & Sanctum (~4.2s — ethereal crystal prophecy)
+const Note CUE_ORACLE[] = {
+  {659,210}, {988,210}, {1319,210}, {1568,400}, {1319,210}, {988,210},  {0,130},
+  {587,210}, {880,210}, {1175,210}, {1480,400}, {1319,210}, {1175,210}, {1568,540}, {0,60}
+};
+
+// Cue 15: Campaign Victory Fanfare (~3.6s — 80's arcade clear, always plays)
+const Note CUE_VICTORY[] = {
+  {784,140}, {988,140}, {1175,140}, {1568,300}, {1319,160}, {1568,300}, {0,100},
+  {1175,140},{1319,140},{1568,140}, {1760,260}, {1568,180}, {1319,180}, {1568,620}, {0,60}
+};
+
+// Cue 16: Permadeath Dirge (~2.1s — retro game-over descent, always plays)
+const Note CUE_DEATH[] = {
+  {784,220}, {740,220}, {698,220}, {659,240}, {587,240}, {523,240}, {440,620}, {0,60}
+};
+
+const Note* curCue = nullptr;
+int curCueLen = 0;
+int curCueIdx = 0;
+int activeCueId = -1;
+unsigned long nextNoteTime = 0;
+
+void stopCue() {
+  curCue = nullptr;
+  curCueLen = 0;
+  curCueIdx = 0;
+  activeCueId = -1;
+  noTone(AUDIO_PIN);
 }
-void playClick() { playTone(1200, 18); }
-void playDeathDirge() {
-  int notes[] = {330, 311, 293, 220};
-  int durs[]  = {220, 220, 220, 550};
-  for (int i = 0; i < 4; i++) { tone(AUDIO_PIN, notes[i], durs[i]); delay(durs[i] + 30); }
+
+void startCue(int cueId, const Note* notes, int len, bool forceReplay = false) {
+  // If switching to a different situation while a previous cue is still playing, stop the old one
+  if (activeCueId != -1 && activeCueId != cueId) {
+    stopCue();
+  }
+  // Only play once per run when this location/situation is first introduced (unless Death/Victory)
+  if (!forceReplay && ((state.heardCues & (1UL << cueId)) != 0)) {
+    return;
+  }
+  if (!forceReplay) {
+    state.heardCues |= (1UL << cueId);
+  }
+  activeCueId = cueId;
+  curCue = notes;
+  curCueLen = len;
+  curCueIdx = 0;
+  nextNoteTime = millis() + 40;
+}
+
+void updateAudio() {
+  if (!curCue || millis() < nextNoteTime) return;
+  if (curCueIdx >= curCueLen) {
+    stopCue(); // Play once, then stay silent
+    return;
+  }
+  Note n = curCue[curCueIdx++];
+  if (n.freq > 0) {
+    uint16_t dur = (n.ms > 20) ? (n.ms - 15) : n.ms;
+    tone(AUDIO_PIN, n.freq, dur);
+  } else {
+    noTone(AUDIO_PIN);
+  }
+  nextNoteTime = millis() + n.ms;
+}
+
+void triggerSceneCue(const String& art, bool death, bool victory) {
+  if (death) {
+    startCue(16, CUE_DEATH, sizeof(CUE_DEATH) / sizeof(Note), true);
+    return;
+  }
+  if (victory) {
+    startCue(15, CUE_VICTORY, sizeof(CUE_VICTORY) / sizeof(Note), true);
+    return;
+  }
+
+  if      (art == "boathouse")                                                 startCue(1,  CUE_BOATHOUSE, sizeof(CUE_BOATHOUSE) / sizeof(Note));
+  else if (art == "cottage")                                                   startCue(2,  CUE_COTTAGE,   sizeof(CUE_COTTAGE)   / sizeof(Note));
+  else if (art == "inn" || art == "peddler")                                   startCue(3,  CUE_INN,       sizeof(CUE_INN)       / sizeof(Note));
+  else if (art == "preserves" || art == "stag_hollow")                         startCue(4,  CUE_PRESERVES, sizeof(CUE_PRESERVES) / sizeof(Note));
+  else if (art == "marsh")                                                     startCue(5,  CUE_MARSH,     sizeof(CUE_MARSH)     / sizeof(Note));
+  else if (art == "chapel")                                                    startCue(6,  CUE_CHAPEL,    sizeof(CUE_CHAPEL)    / sizeof(Note));
+  else if (art == "crag" || art == "ambush")                                   startCue(7,  CUE_AMBUSH,    sizeof(CUE_AMBUSH)    / sizeof(Note));
+  else if (art == "balloon")                                                   startCue(8,  CUE_BALLOON,   sizeof(CUE_BALLOON)   / sizeof(Note));
+  else if (art == "windsor" || art == "windsor_hall" || art == "forge")        startCue(9,  CUE_WINDSOR,   sizeof(CUE_WINDSOR)   / sizeof(Note));
+  else if (art == "parliament" || art == "westminster" || art == "alley")      startCue(10, CUE_LONDON,    sizeof(CUE_LONDON)    / sizeof(Note));
+  else if (art == "open_sea" || art == "galley")                               startCue(11, CUE_SEA,       sizeof(CUE_SEA)       / sizeof(Note));
+  else if (art == "constantinople" || art == "trenches" || art == "bazaar")    startCue(12, CUE_SIEGE,     sizeof(CUE_SIEGE)     / sizeof(Note));
+  else if (art == "lazaretto" || art == "cistern")                             startCue(13, CUE_CISTERN,   sizeof(CUE_CISTERN)   / sizeof(Note));
+  else if (art == "bay_naples" || art == "sibyl_cave" || art == "sanctum" || art == "dawn_shore")
+                                                                               startCue(14, CUE_ORACLE,    sizeof(CUE_ORACLE)    / sizeof(Note));
+  else                                                                         startCue(0,  CUE_FELLS,     sizeof(CUE_FELLS)     / sizeof(Note));
+}
+
+void playBootTest() {
+  // Quick 0.5s 80's power-on chime to confirm buzzer wiring on boot
+  int notes[] = {523, 659, 784, 1047, 1568};
+  for (int i = 0; i < 5; i++) {
+    tone(AUDIO_PIN, notes[i], 65);
+    delay(80);
+  }
+  noTone(AUDIO_PIN);
+}
+
+void playClick() {
+  tone(AUDIO_PIN, 1450, 18);
+  if (curCue) nextNoteTime = millis() + 35; // Brief gap so click stands out cleanly
 }
 
 // --- SAVE / PERMADEATH SYSTEM ---
@@ -112,6 +302,7 @@ void saveState() {
   prefs.putInt("ward", state.ward);
   prefs.putInt("day", state.day);
   prefs.putUInt("flags", state.flags);
+  prefs.putUInt("cues", state.heardCues);
   prefs.putUInt("runs", state.runCount);
   prefs.putBool("active", state.activeRun);
   prefs.end();
@@ -131,8 +322,10 @@ void startNewRun() {
   state.ward = 10;
   state.day = 1;
   state.flags = 0;
+  state.heardCues = 0; // Reset heard songs so every location plays fresh on a new run
   state.activeRun = true;
   lastArtName = "";
+  stopCue();
   saveState();
 }
 
@@ -338,9 +531,11 @@ bool loadScene(const char* id) {
     choiceCount++;
   }
 
+  // Trigger cue before saveState() so newly heard cue bit is persisted in flash
+  triggerSceneCue(sceneArt, isDeathScene, isVictoryScene);
+
   if (isDeathScene) {
     wipeRunAndIncrement();
-    playDeathDirge();
   } else {
     saveState();
   }
@@ -381,6 +576,8 @@ void setup() {
   tft.invertDisplay(INVERT_DISPLAY);
   tft.fillScreen(TFT_BLACK);
 
+  playBootTest();
+
   // Init bit-banged touch pins
   pinMode(XPT2046_CLK,  OUTPUT);
   pinMode(XPT2046_MOSI, OUTPUT);
@@ -400,12 +597,13 @@ void setup() {
   state.runCount  = prefs.getUInt("runs", 1);
   if (state.activeRun) {
     strlcpy(state.sceneId, prefs.getString("scene", "s001").c_str(), sizeof(state.sceneId));
-    state.hp      = prefs.getInt("hp", 10);
-    state.rations = prefs.getInt("rat", 4);
-    state.coin    = prefs.getInt("coin", 5);
-    state.ward    = prefs.getInt("ward", 10);
-    state.day     = prefs.getInt("day", 1);
-    state.flags   = prefs.getUInt("flags", 0);
+    state.hp        = prefs.getInt("hp", 10);
+    state.rations   = prefs.getInt("rat", 4);
+    state.coin      = prefs.getInt("coin", 5);
+    state.ward      = prefs.getInt("ward", 10);
+    state.day       = prefs.getInt("day", 1);
+    state.flags     = prefs.getUInt("flags", 0);
+    state.heardCues = prefs.getUInt("cues", 0);
     prefs.end();
   } else {
     prefs.end();
@@ -419,6 +617,8 @@ void setup() {
 }
 
 void loop() {
+  updateAudio();
+
   int tx, ty;
   if (getTouchPoint(tx, ty)) {
     if (ty < 24 && tx < 145) {
