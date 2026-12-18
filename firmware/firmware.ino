@@ -55,7 +55,7 @@ bool getTouchPoint(int &tx, int &ty) {
   return true;
 }
 
-// --- GAME STATE ---
+// --- GAME STATE (64-BIT FLAGS + ONE-SHOT AUDIO TRACKING) ---
 struct GameState {
   char sceneId[24];
   int hp;
@@ -63,8 +63,8 @@ struct GameState {
   int coin;
   int ward;
   int day;
-  uint32_t flags;
-  uint32_t heardCues;   // Bitmask: tracks which one-shot songs have already played this run
+  uint64_t flags;       // Supports flags 1..63
+  uint32_t heardCues;   // Tracks which 80's scene songs have played this run
   uint32_t runCount;
   bool activeRun;
 } state;
@@ -72,10 +72,13 @@ struct GameState {
 struct Choice {
   char text[42];
   char next[24];
+  char failNext[24];    // Optional branch if a hidden risk roll fails
   int dHp, dRat, dCoin, dWard, dDay;
-  uint8_t reqFlag;    // Must have this flag set (0 = none, 1..31 = bit index)
-  uint8_t forbidFlag; // Must NOT have this flag set (0 = none, 1..31 = bit index)
-  uint8_t setFlag;    // Sets this flag when chosen (0 = none, 1..31 = bit index)
+  uint8_t reqFlag;      // Must have this flag set (0 = none, 1..63)
+  uint8_t forbidFlag;   // Must NOT have this flag set (0 = none, 1..63)
+  uint8_t setFlag;      // Sets this flag when chosen (0 = none, 1..63)
+  uint8_t riskPct;      // 0..100 chance to branch to failNext
+  uint8_t safeFlag;     // Optional gear/knowledge flag that negates riskPct to 0%
   int reqCoin;
   int reqRat;
   bool valid;
@@ -98,104 +101,88 @@ struct Note {
   uint16_t ms;
 };
 
-// Cue 0: Ulswater Shore & Fells (~3.7s — moody C64 dark-fantasy arpeggio)
+// Cue 0: Ulswater Shore & Fells (~3.7s)
 const Note CUE_FELLS[] = {
   {587,170}, {698,170}, {880,170}, {1175,340}, {1047,170}, {880,170}, {698,320}, {0,120},
   {523,170}, {659,170}, {784,170}, {1047,340}, {988,170},  {880,170}, {587,520}, {0,60}
 };
-
-// Cue 1: Sunken Boathouse & Jetty (~3.6s — minor-key misty lake motif)
+// Cue 1: Sunken Boathouse & Jetty (~3.6s)
 const Note CUE_BOATHOUSE[] = {
   {494,220}, {587,220}, {740,260}, {659,220}, {587,320}, {0,120},
   {440,220}, {523,220}, {659,260}, {587,220}, {494,540}, {0,60}
 };
-
-// Cue 2: Perdita's Cottage Hearth (~3.5s — gentle 80's folk-synth)
+// Cue 2: Perdita's Cottage Hearth (~3.5s)
 const Note CUE_COTTAGE[] = {
   {659,180}, {784,180}, {880,260}, {784,180}, {659,180}, {587,300}, {0,100},
   {659,180}, {784,180}, {1047,260},{988,180}, {880,180}, {784,480}, {0,60}
 };
-
-// Cue 3: Fellsman's Inn & Peddler's Cart (~3.4s — warm 80's RPG tavern jig)
+// Cue 3: Fellsman's Inn & Peddler's Cart (~3.4s)
 const Note CUE_INN[] = {
   {784,150}, {988,150}, {1175,220}, {988,150}, {1319,220}, {1175,150}, {988,220}, {0,100},
   {880,150}, {1047,150},{1319,220}, {1175,150},{988,150},  {880,150},  {784,460}, {0,60}
 };
-
-// Cue 4: Royal Preserves & Poacher's Hollow (~3.5s — creeping stealth bass/synth)
+// Cue 4: Royal Preserves & Poacher's Hollow (~3.5s)
 const Note CUE_PRESERVES[] = {
   {523,190}, {0,60},  {622,190}, {0,60},  {784,250}, {740,190}, {622,250}, {0,130},
   {587,190}, {0,60},  {698,190}, {0,60},  {880,250}, {831,190}, {523,500}, {0,60}
 };
-
-// Cue 5: Marsh Causeway (~3.8s — eerie chromatic bog shimmer)
+// Cue 5: Marsh Causeway (~3.8s)
 const Note CUE_MARSH[] = {
   {554,240}, {523,240}, {494,320}, {0,120}, {622,240}, {587,240}, {554,320}, {0,120},
   {494,220}, {523,220}, {554,260}, {466,620}, {0,60}
 };
-
-// Cue 6: Drowned Chapel (~4.0s — haunting 80's cathedral organ)
+// Cue 6: Drowned Chapel & Abbey Crypts (~4.0s)
 const Note CUE_CHAPEL[] = {
   {587,280}, {880,280}, {831,260}, {698,320}, {0,120},
   {659,280}, {988,280}, {932,260}, {880,300}, {587,640}, {0,60}
 };
-
-// Cue 7: Northern Crag & Ridge Ambush (~3.4s — fast 80's action/battle pulse)
+// Cue 7: Northern Crag & Ridge Ambush (~3.4s)
 const Note CUE_AMBUSH[] = {
   {659,115}, {659,115}, {784,115}, {659,115}, {988,175}, {880,135}, {784,175}, {0,75},
   {587,115}, {587,115}, {698,115}, {587,115}, {880,175}, {784,135}, {698,175}, {0,75},
   {659,115}, {784,115}, {988,155}, {1319,420},{0,60}
 };
-
-// Cue 8: Earl Adrian's Sailing Balloon (~3.7s — soaring synth-flight arpeggio)
+// Cue 8: Earl Adrian's Sailing Balloon (~3.7s)
 const Note CUE_BALLOON[] = {
   {659,140}, {784,140}, {988,140}, {1319,280}, {1175,140}, {1319,140}, {1568,360}, {0,120},
   {1319,140},{1175,140},{988,140}, {1175,260}, {1319,260}, {1568,540}, {0,60}
 };
-
-// Cue 9: Windsor Castle, Great Hall & Forge (~3.8s — regal 80's adventure fanfare)
+// Cue 9: Windsor Castle, Great Hall & Forge (~3.8s)
 const Note CUE_WINDSOR[] = {
   {880,175}, {0,50},  {1047,175}, {1319,320}, {1175,175}, {1047,175}, {988,320}, {0,110},
   {784,175}, {988,175},{1175,300},{1047,175}, {988,175},  {1319,210}, {1175,460},{0,60}
 };
-
-// Cue 10: Westminster, Parliament & Dark Alley (~3.6s — 80's noir mystery synth)
+// Cue 10: Westminster, Parliament & Dark Alley (~3.6s)
 const Note CUE_LONDON[] = {
   {659,200}, {784,160}, {932,260}, {880,200}, {784,260}, {0,120},
   {622,200}, {740,160}, {880,260}, {784,200}, {659,540}, {0,60}
 };
-
-// Cue 11: Open Sea & Golden Horn Galley (~3.6s — rolling high-seas synth)
+// Cue 11: Open Sea & Golden Horn Galley (~3.6s)
 const Note CUE_SEA[] = {
   {587,160}, {784,160}, {988,240}, {880,160}, {784,160}, {659,240}, {0,100},
   {784,160}, {988,160}, {1175,240},{1047,160},{988,160}, {1175,200}, {1319,480}, {0,60}
 };
-
-// Cue 12: Siege of Constantinople, Trenches & Bazaar (~3.8s — Phrygian Eastern siege)
+// Cue 12: Siege of Constantinople, Trenches & Bazaar (~3.8s)
 const Note CUE_SIEGE[] = {
   {659,160}, {698,160}, {831,240}, {698,160}, {659,160}, {587,240}, {0,100},
   {659,150}, {698,150}, {831,180}, {880,180}, {1047,260},{831,200}, {698,200}, {659,520}, {0,60}
 };
-
-// Cue 13: Field Lazaretto & Sunken Cistern (~3.9s — somber echoing drip/chime)
+// Cue 13: Field Lazaretto & Sunken Cistern (~3.9s)
 const Note CUE_CISTERN[] = {
   {880,240}, {0,140}, {659,240}, {0,140}, {784,260}, {698,260}, {659,360}, {0,160},
   {587,240}, {0,120}, {523,260}, {440,620}, {0,60}
 };
-
-// Cue 14: Cumaean Cliffs, Sibyl's Cavern & Sanctum (~4.2s — ethereal crystal prophecy)
+// Cue 14: Cumaean Cliffs, Sibyl's Cavern & Sanctum (~4.2s)
 const Note CUE_ORACLE[] = {
   {659,210}, {988,210}, {1319,210}, {1568,400}, {1319,210}, {988,210},  {0,130},
   {587,210}, {880,210}, {1175,210}, {1480,400}, {1319,210}, {1175,210}, {1568,540}, {0,60}
 };
-
-// Cue 15: Campaign Victory Fanfare (~3.6s — 80's arcade clear, always plays)
+// Cue 15: Campaign Victory Fanfare (~3.6s, always plays)
 const Note CUE_VICTORY[] = {
   {784,140}, {988,140}, {1175,140}, {1568,300}, {1319,160}, {1568,300}, {0,100},
   {1175,140},{1319,140},{1568,140}, {1760,260}, {1568,180}, {1319,180}, {1568,620}, {0,60}
 };
-
-// Cue 16: Permadeath Dirge (~2.1s — retro game-over descent, always plays)
+// Cue 16: Permadeath Dirge (~2.1s, always plays)
 const Note CUE_DEATH[] = {
   {784,220}, {740,220}, {698,220}, {659,240}, {587,240}, {523,240}, {440,620}, {0,60}
 };
@@ -215,17 +202,9 @@ void stopCue() {
 }
 
 void startCue(int cueId, const Note* notes, int len, bool forceReplay = false) {
-  // If switching to a different situation while a previous cue is still playing, stop the old one
-  if (activeCueId != -1 && activeCueId != cueId) {
-    stopCue();
-  }
-  // Only play once per run when this location/situation is first introduced (unless Death/Victory)
-  if (!forceReplay && ((state.heardCues & (1UL << cueId)) != 0)) {
-    return;
-  }
-  if (!forceReplay) {
-    state.heardCues |= (1UL << cueId);
-  }
+  if (activeCueId != -1 && activeCueId != cueId) stopCue();
+  if (!forceReplay && ((state.heardCues & (1UL << cueId)) != 0)) return;
+  if (!forceReplay) state.heardCues |= (1UL << cueId);
   activeCueId = cueId;
   curCue = notes;
   curCueLen = len;
@@ -236,7 +215,7 @@ void startCue(int cueId, const Note* notes, int len, bool forceReplay = false) {
 void updateAudio() {
   if (!curCue || millis() < nextNoteTime) return;
   if (curCueIdx >= curCueLen) {
-    stopCue(); // Play once, then stay silent
+    stopCue();
     return;
   }
   Note n = curCue[curCueIdx++];
@@ -250,14 +229,8 @@ void updateAudio() {
 }
 
 void triggerSceneCue(const String& art, bool death, bool victory) {
-  if (death) {
-    startCue(16, CUE_DEATH, sizeof(CUE_DEATH) / sizeof(Note), true);
-    return;
-  }
-  if (victory) {
-    startCue(15, CUE_VICTORY, sizeof(CUE_VICTORY) / sizeof(Note), true);
-    return;
-  }
+  if (death)   { startCue(16, CUE_DEATH,   sizeof(CUE_DEATH)   / sizeof(Note), true); return; }
+  if (victory) { startCue(15, CUE_VICTORY, sizeof(CUE_VICTORY) / sizeof(Note), true); return; }
 
   if      (art == "boathouse")                                                 startCue(1,  CUE_BOATHOUSE, sizeof(CUE_BOATHOUSE) / sizeof(Note));
   else if (art == "cottage")                                                   startCue(2,  CUE_COTTAGE,   sizeof(CUE_COTTAGE)   / sizeof(Note));
@@ -278,7 +251,6 @@ void triggerSceneCue(const String& art, bool death, bool victory) {
 }
 
 void playBootTest() {
-  // Quick 0.5s 80's power-on chime to confirm buzzer wiring on boot
   int notes[] = {523, 659, 784, 1047, 1568};
   for (int i = 0; i < 5; i++) {
     tone(AUDIO_PIN, notes[i], 65);
@@ -289,7 +261,13 @@ void playBootTest() {
 
 void playClick() {
   tone(AUDIO_PIN, 1450, 18);
-  if (curCue) nextNoteTime = millis() + 35; // Brief gap so click stands out cleanly
+  if (curCue) nextNoteTime = millis() + 35;
+}
+
+void playHazardSting() {
+  tone(AUDIO_PIN, 392, 90); delay(100);
+  tone(AUDIO_PIN, 293, 160); delay(170);
+  noTone(AUDIO_PIN);
 }
 
 // --- SAVE / PERMADEATH SYSTEM ---
@@ -301,7 +279,7 @@ void saveState() {
   prefs.putInt("coin", state.coin);
   prefs.putInt("ward", state.ward);
   prefs.putInt("day", state.day);
-  prefs.putUInt("flags", state.flags);
+  prefs.putULong64("flags64", state.flags);
   prefs.putUInt("cues", state.heardCues);
   prefs.putUInt("runs", state.runCount);
   prefs.putBool("active", state.activeRun);
@@ -316,13 +294,14 @@ void wipeRunAndIncrement() {
 
 void startNewRun() {
   strcpy(state.sceneId, "s001");
-  state.hp = 10;
-  state.rations = 4;
-  state.coin = 5;
-  state.ward = 10;
+  // Tighter Hardcore Survival Economy
+  state.hp = 8;
+  state.rations = 3;
+  state.coin = 4;
+  state.ward = 8;
   state.day = 1;
   state.flags = 0;
-  state.heardCues = 0; // Reset heard songs so every location plays fresh on a new run
+  state.heardCues = 0;
   state.activeRun = true;
   lastArtName = "";
   stopCue();
@@ -511,8 +490,9 @@ bool loadScene(const char* id) {
   for (JsonObject c : arr) {
     if (choiceCount >= 4) break;
     Choice& ch = choices[choiceCount];
-    strlcpy(ch.text, c["text"] | "...", sizeof(ch.text));
-    strlcpy(ch.next, c["next"] | "s001", sizeof(ch.next));
+    strlcpy(ch.text,     c["text"]      | "...",  sizeof(ch.text));
+    strlcpy(ch.next,     c["next"]      | "s001", sizeof(ch.next));
+    strlcpy(ch.failNext, c["fail_next"] | "",     sizeof(ch.failNext));
     ch.dHp        = c["hp"]          | 0;
     ch.dRat       = c["rat"]         | 0;
     ch.dCoin      = c["coin"]        | 0;
@@ -521,17 +501,18 @@ bool loadScene(const char* id) {
     ch.reqFlag    = c["req_flag"]    | 0;
     ch.forbidFlag = c["forbid_flag"] | 0;
     ch.setFlag    = c["set_flag"]    | 0;
+    ch.riskPct    = c["risk"]        | 0;
+    ch.safeFlag   = c["safe_flag"]   | 0;
     ch.reqCoin    = c["req_coin"]    | 0;
     ch.reqRat     = c["req_rat"]     | 0;
 
-    bool reqOk    = (ch.reqFlag == 0) || ((state.flags & (1UL << ch.reqFlag)) != 0);
-    bool forbidOk = (ch.forbidFlag == 0) || ((state.flags & (1UL << ch.forbidFlag)) == 0);
+    bool reqOk    = (ch.reqFlag == 0)    || ((state.flags & (1ULL << ch.reqFlag)) != 0);
+    bool forbidOk = (ch.forbidFlag == 0) || ((state.flags & (1ULL << ch.forbidFlag)) == 0);
     bool resOk    = (state.coin >= ch.reqCoin) && (state.rations >= ch.reqRat);
     ch.valid      = reqOk && forbidOk && resOk;
     choiceCount++;
   }
 
-  // Trigger cue before saveState() so newly heard cue bit is persisted in flash
   triggerSceneCue(sceneArt, isDeathScene, isVictoryScene);
 
   if (isDeathScene) {
@@ -552,16 +533,32 @@ void applyChoice(int idx) {
   if (idx >= choiceCount || !choices[idx].valid) return;
   playClick();
   Choice& ch = choices[idx];
+
+  // Check hidden risk/reward gamble using ESP32 hardware TRNG
+  if (ch.riskPct > 0 && ch.failNext[0] != '\0') {
+    bool protectedByGear = (ch.safeFlag > 0) && ((state.flags & (1ULL << ch.safeFlag)) != 0);
+    if (!protectedByGear) {
+      uint32_t roll = esp_random() % 100;
+      if (roll < ch.riskPct) {
+        // Failed gamble: mark attempt flag if any, skip success rewards, play sting, jump to failNext
+        if (ch.setFlag > 0) state.flags |= (1ULL << ch.setFlag);
+        playHazardSting();
+        loadScene(ch.failNext);
+        return;
+      }
+    }
+  }
+
   state.hp      += ch.dHp;
   state.rations += ch.dRat;
   state.coin    += ch.dCoin;
   state.ward    += ch.dWard;
   state.day     += ch.dDay;
-  if (ch.setFlag > 0) state.flags |= (1UL << ch.setFlag);
+  if (ch.setFlag > 0) state.flags |= (1ULL << ch.setFlag);
 
-  if (state.hp <= 0) { loadScene("death_wounds"); return; }
+  if (state.hp <= 0)     { loadScene("death_wounds"); return; }
   if (state.rations < 0) { loadScene("death_starve"); return; }
-  if (state.ward <= 0) { loadScene("death_plague"); return; }
+  if (state.ward <= 0)   { loadScene("death_plague"); return; }
 
   loadScene(ch.next);
 }
@@ -597,12 +594,12 @@ void setup() {
   state.runCount  = prefs.getUInt("runs", 1);
   if (state.activeRun) {
     strlcpy(state.sceneId, prefs.getString("scene", "s001").c_str(), sizeof(state.sceneId));
-    state.hp        = prefs.getInt("hp", 10);
-    state.rations   = prefs.getInt("rat", 4);
-    state.coin      = prefs.getInt("coin", 5);
-    state.ward      = prefs.getInt("ward", 10);
+    state.hp        = prefs.getInt("hp", 8);
+    state.rations   = prefs.getInt("rat", 3);
+    state.coin      = prefs.getInt("coin", 4);
+    state.ward      = prefs.getInt("ward", 8);
     state.day       = prefs.getInt("day", 1);
-    state.flags     = prefs.getUInt("flags", 0);
+    state.flags     = prefs.getULong64("flags64", 0);
     state.heardCues = prefs.getUInt("cues", 0);
     prefs.end();
   } else {
