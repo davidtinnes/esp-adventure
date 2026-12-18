@@ -1,0 +1,13 @@
+{
+  "title": "Pilgrim Charm",
+  "art": "chapel",
+  "text": "The pilgrim blesses you with trembling hands and presses a bundle of dried rue and vinegar-soaked linen into your coat. 'Against the eastern pestilence,' he whispers.",
+  "choices": [
+    {
+      "text": "Keep the plague cloth",
+      "next": "a2_015",
+      "ward": 3,
+      "set_flag": 45
+    }
+  ]
+}

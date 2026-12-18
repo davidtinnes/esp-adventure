@@ -1,0 +1,12 @@
+{
+  "title": "Torn Vellum",
+  "art": "trenches",
+  "text": "You snatch the charred map from his shaking grip and bolt into the smoke before the trench sentries turn. The scholar's curse follows you into the ash.",
+  "choices": [
+    {
+      "text": "Vanish into the trenches",
+      "next": "a3_002",
+      "ward": -2
+    }
+  ]
+}

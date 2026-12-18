@@ -1,26 +1,30 @@
 {
   "title": "Cumaean Cliffs",
   "art": "bay_naples",
-  "text": "Golden twilight crowns weathered Greek columns above the Bay of Naples. Below the cypress trees, a lantern marks the stone steps descending into the Sibyl's Cavern.",
+  "text": "Golden twilight crowns weathered Greek columns above the Bay of Naples. Below the cypress trees, a lantern marks stone steps descending into the Sibyl's Cavern. A white-haired hermit watches silently from the ruined Temple of Apollo.",
   "choices": [
     {
-      "text": "Enter Sibyl's Cavern",
-      "next": "a4_001"
+      "text": "Speak with the hermit",
+      "next": "a4_010",
+      "forbid_flag": 52
     },
     {
-      "text": "Search temple (+2WD)",
-      "next": "a4_000",
-      "ward": 2,
-      "forbid_flag": 25,
-      "set_flag": 25
+      "text": "Search the temple ruins",
+      "next": "a4_011",
+      "forbid_flag": 25
     },
     {
-      "text": "Rest by cliff (+2HP)",
+      "text": "Rest beneath cypresses",
       "next": "a4_000",
       "hp": 2,
       "rat": -1,
+      "req_rat": 1,
       "forbid_flag": 26,
       "set_flag": 26
+    },
+    {
+      "text": "Descend to the Cavern",
+      "next": "a4_001"
     }
   ]
 }

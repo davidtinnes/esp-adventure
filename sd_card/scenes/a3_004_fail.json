@@ -1,0 +1,12 @@
+{
+  "title": "Powder Flash",
+  "art": "trenches",
+  "text": "A stray spark kisses the split keg. The blast throws you backward into the trench mud, scorching your hands and scattering the supplies.",
+  "choices": [
+    {
+      "text": "Drag yourself to shore",
+      "next": "a3_001",
+      "hp": -3
+    }
+  ]
+}

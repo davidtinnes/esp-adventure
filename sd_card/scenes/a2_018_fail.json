@@ -1,0 +1,13 @@
+{
+  "title": "Tide Surge",
+  "art": "alley",
+  "text": "In the pitch-black culvert, a sudden Thames swell slams the heavy crate against your chest and fills your lungs with foul brackish water. The smugglers drag you out cursing.",
+  "choices": [
+    {
+      "text": "Crawl back to the alley",
+      "next": "a2_016",
+      "hp": -3,
+      "ward": -2
+    }
+  ]
+}

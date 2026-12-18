@@ -1,7 +1,7 @@
 {
   "title": "Ridge Ambush",
   "art": "ambush",
-  "text": "Two London agents step from behind a boulder, pistols drawn! 'Hand over the Verney papers, Warden, and walk away.' Behind them on the ridge, a slight golden-haired youth freezes in alarm\u2014Earl Adrian!",
+  "text": "Three cloaked agents of the Countess block the narrow scree trail with drawn pistols. 'Hand over whatever you carry for the Earl\u2014or pay four shillings for us to look the other way.'",
   "choices": [
     {
       "text": "Signal Lionel to strike",
@@ -15,7 +15,7 @@
       "hp": -2
     },
     {
-      "text": "Bribe them (4 coin)",
+      "text": "Toss them a heavy purse",
       "next": "s048",
       "coin": -4,
       "req_coin": 4

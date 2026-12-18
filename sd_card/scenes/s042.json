@@ -14,7 +14,7 @@
       "req_flag": 5
     },
     {
-      "text": "Camp till dawn (-1FD)",
+      "text": "Make camp until dawn",
       "next": "s043",
       "day": 1,
       "rat": -1,

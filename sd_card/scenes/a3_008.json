@@ -1,19 +1,31 @@
 {
   "title": "Sunken Cistern",
   "art": "cistern",
-  "text": "Ancient marble columns rise from ink-black water beneath brick vaults. A torchlit wooden walkway leads toward a secret sea-gate on the Golden Horn.",
+  "text": "Hundreds of ancient marble columns rise from ink-black water beneath echoing brick vaults. The rotten wooden walkway disappears into darkness toward the Golden Horn sea-gate. Clear cold water trickles from a mossy pipe.",
   "choices": [
     {
-      "text": "Follow walkway to pier",
-      "next": "a3_009"
+      "text": "Cross the dark walkway",
+      "next": "a3_009",
+      "risk": 50,
+      "safe_flag": 4,
+      "fail_next": "a3_011"
     },
     {
-      "text": "Clear spring (+2HP,+1WD)",
+      "text": "Drink from the spring",
       "next": "a3_008",
       "hp": 2,
-      "ward": 1,
+      "ward": 2,
       "forbid_flag": 24,
       "set_flag": 24
+    },
+    {
+      "text": "Dive for sunken chest",
+      "next": "a3_010",
+      "risk": 50,
+      "safe_flag": 8,
+      "fail_next": "death_cistern",
+      "forbid_flag": 46,
+      "set_flag": 46
     },
     {
       "text": "Climb back to Bazaar",

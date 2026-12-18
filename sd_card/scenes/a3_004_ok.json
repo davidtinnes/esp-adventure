@@ -1,0 +1,13 @@
+{
+  "title": "Camp Salvage",
+  "art": "trenches",
+  "text": "You yank the tin and purse clear seconds before the canvas catches fire, backing away with fresh rations and silver.",
+  "choices": [
+    {
+      "text": "Return to the shore",
+      "next": "a3_001",
+      "rat": 2,
+      "coin": 2
+    }
+  ]
+}

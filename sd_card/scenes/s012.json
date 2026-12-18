@@ -1,10 +1,10 @@
 {
   "title": "Eastern Sailor",
   "art": "constantinople",
-  "text": "The sailor's eyes are bloodshot and wet. 'Came off a collier from Smyrna,' he rasps. 'Constantinople is choking on black fever. I stole a silver Sibylline leaf from a Greek shrine\u2014take it for 2 coin before I burn up.'",
+  "text": "A gaunt sailor from Constantinople coughs into a stained rag. 'Black fever stalks the Bosporus,' he rasps, sliding an inscribed silver leaf across the table. 'Two shillings for the charm\u2014or trade me a real apothecary tonic, and I'll pay you well besides.'",
   "choices": [
     {
-      "text": "Buy Sibylline leaf (2c)",
+      "text": "Buy the silver leaf",
       "next": "s013",
       "coin": -2,
       "req_coin": 2,
@@ -18,7 +18,7 @@
       "set_flag": 7
     },
     {
-      "text": "Give Tonic (+3c, Leaf)",
+      "text": "Offer him Plague Tonic",
       "next": "s016",
       "req_flag": 6,
       "coin": 3,

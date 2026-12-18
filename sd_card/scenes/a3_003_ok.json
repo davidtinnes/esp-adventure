@@ -1,0 +1,11 @@
+{
+  "title": "Cumaean Key",
+  "art": "trenches",
+  "text": "With steady fingers, the scholar sketches the hidden floor-sigils of Cumae's cavern onto vellum. 'Remember the triad: Flame, Leaf, and Salt. And beware the harbor blockade\u2014you will need a sea-chart from the Grand Bazaar or Cistern.'",
+  "choices": [
+    {
+      "text": "Return to the trenches",
+      "next": "a3_002"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "text": "Perdita's key turns with a dry click. Inside lies a waterproof oilskin packet: four silver crowns, a coil of fine hemp rope, and a ciphered warning that the Countess intends to declare Adrian mad and seize Windsor.",
   "choices": [
     {
-      "text": "Take silver & rope (+4c)",
+      "text": "Take silver and rope",
       "next": "s041",
       "coin": 4,
       "set_flag": 8

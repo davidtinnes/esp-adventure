@@ -1,19 +1,21 @@
 {
   "title": "Royal Warrant",
   "art": "windsor_hall",
-  "text": "Adrian seals a travel warrant in red wax and slips a small purse of sovereigns into your hand. 'Take passage aboard the brigantine at Gravesend. Seek what truth remains in Constantinople before the plague consumes it.'",
+  "text": "Adrian presses his ring into red wax, sealing a royal travel warrant, and counts two sovereigns into your palm. 'Take passage east from the Thames Quay. Discover what remains of the Sibyl's chronicle before Constantinople falls.'",
   "choices": [
     {
-      "text": "Take warrant (+3c)",
-      "next": "a2_005",
-      "coin": 3,
+      "text": "Accept warrant & depart",
+      "next": "a2_001",
+      "coin": 2,
       "set_flag": 17
     },
     {
-      "text": "Head to Westminster",
-      "next": "a2_006",
-      "coin": 3,
-      "set_flag": 17
+      "text": "Ride straight to London",
+      "next": "a2_015",
+      "coin": 2,
+      "set_flag": 17,
+      "day": 1,
+      "rat": -1
     }
   ]
 }

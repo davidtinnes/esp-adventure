@@ -1,18 +1,12 @@
 {
-  "title": "Thames Quay",
-  "art": "westminster",
-  "text": "Fog rolls off the Thames past moored barges and creaking rigging. A weathered captain eyes the eastern horizon. 'The Bosporus is aflame and choked with fever. Only a sworn envoy boards my brigantine tonight.'",
+  "title": "Forge Whispers",
+  "art": "forge",
+  "text": "'Keep your voice low,' the smith mutters, pumping the bellows. 'The Countess's couriers slip out of the West Wing at midnight. A rope lets you scale the ivy drainpipe\u2014without one, the wet slate will break your neck.'",
   "choices": [
     {
-      "text": "Sail east (Warrant)",
-      "next": "a2_009",
-      "req_flag": 17,
-      "day": 2,
-      "rat": -1
-    },
-    {
-      "text": "Board by force",
-      "next": "death_thames"
+      "text": "Head to the West Wing",
+      "next": "a2_010",
+      "forbid_flag": 34
     },
     {
       "text": "Return to Windsor Gate",

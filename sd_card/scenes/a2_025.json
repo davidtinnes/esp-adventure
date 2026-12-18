@@ -1,0 +1,14 @@
+{
+  "title": "Clean Salvage",
+  "art": "open_sea",
+  "text": "Moving swiftly with cloth over your mouth, you cut loose a cask of hardtack and a sealed brass map-tube containing silver coins before the swells push the hulks apart.",
+  "choices": [
+    {
+      "text": "Sail on to the Bosporus",
+      "next": "a3_001",
+      "rat": 2,
+      "coin": 3,
+      "day": 2
+    }
+  ]
+}

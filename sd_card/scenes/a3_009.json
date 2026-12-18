@@ -1,23 +1,35 @@
 {
   "title": "Golden Horn",
   "art": "galley",
-  "text": "Firelight shimmers across dark harbor water below burning domes. A sleek coastal galley waits at the stone quay, oars shipped for a midnight dash west to Italy.",
+  "text": "Firelight shimmers across dark harbor water below burning domes. A sleek coastal galley waits at the stone pier. 'The blockade is tight,' the captain warns. 'I need a clean Aegean sea-chart\u2014and either four shillings or my brother's copper token.'",
   "choices": [
     {
-      "text": "Sail west (-1FD, 3d)",
+      "text": "Show token & chart",
       "next": "a4_000",
+      "req_flag": 41,
       "day": 3,
       "rat": -1
     },
     {
-      "text": "Bribe crew (2c, fast)",
+      "text": "Pay passage with chart",
       "next": "a4_000",
-      "req_coin": 2,
-      "coin": -2,
-      "day": 2
+      "req_flag": 40,
+      "req_coin": 4,
+      "coin": -4,
+      "day": 3,
+      "rat": -1
     },
     {
-      "text": "Back to Breached Wall",
+      "text": "Run the blockade blind",
+      "next": "a4_000",
+      "risk": 55,
+      "safe_flag": 40,
+      "fail_next": "death_blockade",
+      "day": 3,
+      "rat": -2
+    },
+    {
+      "text": "Back into the city",
       "next": "a3_005"
     }
   ]

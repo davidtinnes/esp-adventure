@@ -1,0 +1,13 @@
+{
+  "title": "Foul Miasma",
+  "art": "chapel",
+  "text": "The lead casket cracks with a hiss of stale tomb air that burns your throat. You snatch a single coin and flee coughing up the stone steps.",
+  "choices": [
+    {
+      "text": "Flee into the rain",
+      "next": "a2_015",
+      "coin": 1,
+      "ward": -3
+    }
+  ]
+}

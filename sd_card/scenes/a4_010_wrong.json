@@ -1,0 +1,11 @@
+{
+  "title": "Cold Silence",
+  "art": "bay_naples",
+  "text": "The hermit shakes his head and turns back to the sea without another word. You will have to face the cavern's traps on your own wits.",
+  "choices": [
+    {
+      "text": "Return to the cliff path",
+      "next": "a4_000"
+    }
+  ]
+}

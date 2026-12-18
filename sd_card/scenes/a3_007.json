@@ -1,22 +1,26 @@
 {
   "title": "Grand Bazaar",
   "art": "bazaar",
-  "text": "Smoke drifts beneath vaulted stone domes and overturned silk stalls. Embers glow in the ash, and a mossy stairwell descends into an echoing cistern below.",
+  "text": "Overturned silk stalls and smashed brass lamps litter the vaulted stone arcade. Shadows dart between the arches\u2014armed looters picking through the ruins. A mossy stair descends to the Sunken Cistern, and a side alley leads to the Breached Wall.",
   "choices": [
     {
-      "text": "Search stalls (+3c,1FD)",
-      "next": "a3_007",
-      "coin": 3,
-      "rat": 1,
+      "text": "Ransack the spice stalls",
+      "next": "a3_007_loot",
+      "risk": 50,
+      "fail_next": "a3_007_ambush",
       "forbid_flag": 23,
       "set_flag": 23
     },
     {
-      "text": "Descend to Cistern",
+      "text": "Descend to the Cistern",
       "next": "a3_008"
     },
     {
-      "text": "Return to trenches",
+      "text": "Head to Breached Wall",
+      "next": "a3_005"
+    },
+    {
+      "text": "Retreat to the trenches",
       "next": "a3_002"
     }
   ]

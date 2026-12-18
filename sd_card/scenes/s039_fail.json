@@ -1,0 +1,13 @@
+{
+  "title": "Collapsed Arch",
+  "art": "chapel",
+  "text": "The corroded iron snaps violently, bringing mossy stonework crashing into the black water. Bruised and shivering, you barely haul yourself back to the skiff.",
+  "choices": [
+    {
+      "text": "Row back to shore",
+      "next": "hub_shore",
+      "hp": -3,
+      "ward": -1
+    }
+  ]
+}

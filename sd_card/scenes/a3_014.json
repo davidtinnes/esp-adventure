@@ -1,0 +1,12 @@
+{
+  "title": "Stray Bombard",
+  "art": "constantinople",
+  "text": "A siege mortar whistles overhead and shatters the arch above you! Flying stone chips gash your brow as you scramble out of the choking dust.",
+  "choices": [
+    {
+      "text": "Retreat to the trenches",
+      "next": "a3_002",
+      "hp": -3
+    }
+  ]
+}

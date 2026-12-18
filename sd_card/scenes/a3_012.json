@@ -1,0 +1,26 @@
+{
+  "title": "Aqueduct Ruins",
+  "art": "constantinople",
+  "text": "Shattered Roman arches span a ravine choked with abandoned artillery wagons. A trapped scout waves frantically from beneath an overturned caisson while distant cannon fire booms.",
+  "choices": [
+    {
+      "text": "Heave the wagon off him",
+      "next": "a3_013",
+      "risk": 45,
+      "safe_flag": 8,
+      "fail_next": "a3_014",
+      "set_flag": 43
+    },
+    {
+      "text": "Strip the dead wagons",
+      "next": "a3_014",
+      "coin": 2,
+      "rat": 1,
+      "set_flag": 43
+    },
+    {
+      "text": "Return to the trenches",
+      "next": "a3_002"
+    }
+  ]
+}

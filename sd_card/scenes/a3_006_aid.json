@@ -1,0 +1,13 @@
+{
+  "title": "Healer's Gift",
+  "art": "lazaretto",
+  "text": "For hours you boil vinegar cloths and steady fevered limbs. Exhausted but untouched by the blight, you accept a wax-sealed herbalist's mask and two shillings from the physician.",
+  "choices": [
+    {
+      "text": "Take mask & silver",
+      "next": "a3_006",
+      "coin": 2,
+      "set_flag": 45
+    }
+  ]
+}

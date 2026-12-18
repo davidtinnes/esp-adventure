@@ -1,11 +1,17 @@
 {
-  "title": "Sibyl Leaves",
+  "title": "Oracle Sanctum",
   "art": "sanctum",
-  "text": "Inscribed leaves rustle across the flagstones as warm firelight dances on ancient pillars. The final prophecy of survival and winter's end lies clear before you.",
+  "text": "A bronze tripod brazier burns with steady golden flame at the heart of a circular marble chamber. Inscribed prophetic leaves swirl gently in a shaft of light from the high oculus\u2014the complete Sibylline Chronicle awaits.",
   "choices": [
     {
-      "text": "Claim the prophecy",
+      "text": "Unite Leaf & Chronicle",
       "next": "a4_004",
+      "req_flag": 2,
+      "set_flag": 20
+    },
+    {
+      "text": "Gather scattered leaves",
+      "next": "a4_005",
       "set_flag": 20
     }
   ]

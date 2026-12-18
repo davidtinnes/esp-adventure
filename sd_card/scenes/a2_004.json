@@ -1,21 +1,25 @@
 {
   "title": "Castle Forge",
   "art": "forge",
-  "text": "Hammer sparks ring in the smoky courtyard. The master armorer offers stout mail-backing and extra trail provisions for coin, though he eyes you sharply.",
+  "text": "Hammer sparks rain across wet flagstones. The master armorer wipes soot from his brow. 'Hard journey ahead. Three shillings buys stout trail rations, or three shillings to rivet fresh steel plates into your coat.'",
   "choices": [
     {
-      "text": "Buy rations (+3FD, 2c)",
+      "text": "Buy trail rations",
       "next": "a2_004",
-      "coin": -2,
-      "rat": 3,
-      "req_coin": 2
+      "coin": -3,
+      "rat": 2,
+      "req_coin": 3
     },
     {
-      "text": "Patch armor (+3HP, 2c)",
+      "text": "Reinforce your coat",
       "next": "a2_004",
-      "coin": -2,
+      "coin": -3,
       "hp": 3,
-      "req_coin": 2
+      "req_coin": 3
+    },
+    {
+      "text": "Ask about the West Wing",
+      "next": "a2_005"
     },
     {
       "text": "Back to Windsor Gate",

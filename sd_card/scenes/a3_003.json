@@ -1,19 +1,32 @@
 {
   "title": "Broken Scrolls",
   "art": "trenches",
-  "text": "'The Sibyl's words were scattered across the western sea,' the scholar whispers through dry lips. 'Beyond the burning walls, a path leads toward Cumae's cavern for those who bear the leaf.'",
+  "text": "'The Sibyl's final verses lie at Cumae in Italy,' the scholar wheezes, 'but the cavern galleries are a deadly maze without my key-chart. Give me medicine or coin for my passage, and I will draw it for you.'",
   "choices": [
     {
-      "text": "Take Sibyl clue",
-      "next": "a3_005",
+      "text": "Offer Plague Tonic",
+      "next": "a3_003_ok",
+      "req_flag": 6,
+      "ward": 1,
       "set_flag": 19
     },
     {
-      "text": "Offer tonic (+Ward)",
-      "next": "a3_005",
-      "req_flag": 6,
-      "ward": 2,
+      "text": "Pay him three shillings",
+      "next": "a3_003_ok",
+      "req_coin": 3,
+      "coin": -3,
       "set_flag": 19
+    },
+    {
+      "text": "Wrench the scroll away",
+      "next": "a3_003_rob",
+      "risk": 50,
+      "fail_next": "a3_003_fail",
+      "set_flag": 19
+    },
+    {
+      "text": "Leave him in peace",
+      "next": "a3_002"
     }
   ]
 }

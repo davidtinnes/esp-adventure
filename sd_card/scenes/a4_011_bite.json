@@ -1,0 +1,13 @@
+{
+  "title": "Viper's Fang",
+  "art": "bay_naples",
+  "text": "Two sharp needles pierce your wrist before you jerk back! You bind the bite tight, sweating as venom and fatigue creep up your arm.",
+  "choices": [
+    {
+      "text": "Stagger back to the path",
+      "next": "a4_000",
+      "hp": -3,
+      "ward": -1
+    }
+  ]
+}

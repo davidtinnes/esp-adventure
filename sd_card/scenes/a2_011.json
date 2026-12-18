@@ -1,0 +1,19 @@
+{
+  "title": "Private Study",
+  "art": "windsor_hall",
+  "text": "You ease through the casement into a velvet-draped cabinet. On the rosewood desk lies a brass cipher-wheel and a silver purse\u2014proof of her pact to blockade the Thames against Adrian's envoys.",
+  "choices": [
+    {
+      "text": "Take cipher & silver",
+      "next": "a2_001",
+      "coin": 3,
+      "set_flag": 29
+    },
+    {
+      "text": "Take only the cipher",
+      "next": "a2_001",
+      "set_flag": 29,
+      "ward": 1
+    }
+  ]
+}

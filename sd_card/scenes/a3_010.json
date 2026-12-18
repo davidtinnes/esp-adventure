@@ -1,0 +1,13 @@
+{
+  "title": "Sunken Vault",
+  "art": "cistern",
+  "text": "Bracing against a sunken capital, you haul up a pitch-sealed naval box containing an intact Aegean sea-chart and four heavy silver coins.",
+  "choices": [
+    {
+      "text": "Claim chart & silver",
+      "next": "a3_008",
+      "coin": 4,
+      "set_flag": 40
+    }
+  ]
+}

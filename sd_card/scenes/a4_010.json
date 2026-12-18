@@ -1,0 +1,22 @@
+{
+  "title": "Cliff Hermit",
+  "art": "bay_naples",
+  "text": "'Many seek the Sibyl's leaves,' the old man murmurs, stirring rosemary on a brazier. 'Only those who know the three guardians of memory survive the Echoing Gallery. Tell me: what outlives both plague and crown?'",
+  "choices": [
+    {
+      "text": "Gold and steel",
+      "next": "a4_010_wrong",
+      "set_flag": 52
+    },
+    {
+      "text": "Flame, Leaf, and Salt",
+      "next": "a4_010_right",
+      "set_flag": 52
+    },
+    {
+      "text": "Silence and ash",
+      "next": "a4_010_wrong",
+      "set_flag": 52
+    }
+  ]
+}

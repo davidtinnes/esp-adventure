@@ -1,10 +1,10 @@
 {
   "title": "Siege Trenches",
   "art": "trenches",
-  "text": "Exhausted sentries huddle beside timber parapets as ash drifts down like snow. A wounded scholar clutches a bundle of charred Greek scrolls near a brazier.",
+  "text": "Ash drifts like grey snow over timber parapets. A wounded Greek scholar huddles beside a brazier clutching charred scrolls. Beyond the mud lie the vaulted Grand Bazaar, the old aqueduct arches, and the breached city gate.",
   "choices": [
     {
-      "text": "Speak with scholar",
+      "text": "Speak with the scholar",
       "next": "a3_003",
       "forbid_flag": 19
     },
@@ -13,12 +13,12 @@
       "next": "a3_007"
     },
     {
-      "text": "Push toward the gate",
-      "next": "a3_005",
-      "ward": -2
+      "text": "Scout the aqueduct",
+      "next": "a3_012",
+      "forbid_flag": 43
     },
     {
-      "text": "Pull back to shore",
+      "text": "Pull back to the shore",
       "next": "a3_001"
     }
   ]

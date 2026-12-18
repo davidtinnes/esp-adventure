@@ -1,0 +1,11 @@
+{
+  "title": "Flooded Vault",
+  "art": "sibyl_cave",
+  "text": "Your lantern reveals a submerged stepping-stone bridge across a subterranean pool, bypassing the sealed bronze door entirely and opening onto the warm glow of the Inner Sanctum.",
+  "choices": [
+    {
+      "text": "Step into the Sanctum",
+      "next": "a4_002"
+    }
+  ]
+}

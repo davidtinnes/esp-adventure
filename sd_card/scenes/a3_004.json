@@ -1,18 +1,18 @@
 {
   "title": "Abandoned Camp",
   "art": "trenches",
-  "text": "Among splintered crates you salvage hardtack rations and a silver coin before stray embers force you back.",
+  "text": "Splintered commissary crates smolder in the mud. Beneath a fallen tent canvas glints a tin of salt beef and a leather purse, though glowing embers hiss dangerously close to a powder keg.",
   "choices": [
     {
-      "text": "Pocket loot (+2FD,1c)",
-      "next": "a3_001",
-      "rat": 2,
-      "coin": 1,
+      "text": "Grab the loot quickly",
+      "next": "a3_004_ok",
+      "risk": 40,
+      "fail_next": "a3_004_fail",
       "set_flag": 18,
       "forbid_flag": 18
     },
     {
-      "text": "Pull back to shore",
+      "text": "Leave the burning wreck",
       "next": "a3_001"
     }
   ]

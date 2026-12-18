@@ -1,0 +1,26 @@
+{
+  "title": "Westminster",
+  "art": "parliament",
+  "text": "Rain lashes the gothic spires of Parliament. Crowds mutter under gas lamps while red-coated river guards check papers at every bridge. A dark archway leads into the back alleys, the old Abbey crypts lie unguarded, and the Thames Quay looms east.",
+  "choices": [
+    {
+      "text": "Duck into the back alley",
+      "next": "a2_016"
+    },
+    {
+      "text": "Enter the Abbey crypts",
+      "next": "a2_019",
+      "forbid_flag": 35
+    },
+    {
+      "text": "Walk to Thames Quay",
+      "next": "a2_022"
+    },
+    {
+      "text": "Ride back to Windsor",
+      "next": "a2_001",
+      "day": 1,
+      "rat": -1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "West Wing",
+  "art": "windsor",
+  "text": "Rain slicks the gothic stonework beneath the Countess's apartments. A narrow study window glows faintly two stories up, while a patrolling watchman paces the cloister below with a halberd.",
+  "choices": [
+    {
+      "text": "Scale the ivy drainpipe",
+      "next": "a2_011",
+      "risk": 50,
+      "safe_flag": 8,
+      "fail_next": "a2_012",
+      "set_flag": 34
+    },
+    {
+      "text": "Slip past the watchman",
+      "next": "a2_011",
+      "risk": 45,
+      "safe_flag": 3,
+      "fail_next": "death_windsor_guard",
+      "set_flag": 34
+    },
+    {
+      "text": "Back away quietly",
+      "next": "a2_001"
+    }
+  ]
+}

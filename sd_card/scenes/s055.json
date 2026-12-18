@@ -1,11 +1,11 @@
 {
-  "title": "Balloon Flight",
+  "title": "Southward Gale",
   "art": "balloon",
-  "text": "The tethers cast off. Lake Ulswater, the beech woods, and the snow-capped Cumbrian fells shrink beneath the wicker gondola as a brisk north gale carries you south toward Windsor Castle.\n\nACT I COMPLETE. Ahead lies royal intrigue in Windsor and Westminster.",
+  "text": "The hemp tethers cast off. Lake Ulswater and the snow-dusted Cumbrian fells shrink beneath the wicker gondola as a brisk north gale carries you south toward Windsor Castle.\n\nACT I COMPLETE. Ahead lies royal intrigue in Windsor and Westminster.",
   "victory": false,
   "choices": [
     {
-      "text": "Land at Windsor Castle",
+      "text": "Descend toward Windsor",
       "next": "a2_001",
       "day": 2,
       "rat": -1

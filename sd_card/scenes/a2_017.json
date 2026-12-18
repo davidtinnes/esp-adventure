@@ -1,0 +1,12 @@
+{
+  "title": "Wax & Ink",
+  "art": "alley",
+  "text": "The forger presses a counterfeit Admiralty stamp onto parchment. 'Good enough to fool a sleepy harbour-master\u2014so long as you don't let the Countess's captains inspect it too closely.'",
+  "choices": [
+    {
+      "text": "Take the forged seal",
+      "next": "a2_016",
+      "set_flag": 32
+    }
+  ]
+}

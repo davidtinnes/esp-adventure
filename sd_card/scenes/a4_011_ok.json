@@ -1,0 +1,13 @@
+{
+  "title": "Temple Cordial",
+  "art": "bay_naples",
+  "text": "The serpent slithers away into the grass. You recover a flask of sweet mountain cordial and calm your breathing in the sea breeze.",
+  "choices": [
+    {
+      "text": "Return to the cliffs",
+      "next": "a4_000",
+      "ward": 2,
+      "rat": 1
+    }
+  ]
+}

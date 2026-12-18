@@ -1,0 +1,12 @@
+{
+  "title": "Iron Gin-Trap",
+  "art": "stag_hollow",
+  "text": "As you stoop for the hare, hidden iron jaws snap shut across your boot ankle beneath the wet leaves. You pry them open bleeding, leaving the snare behind.",
+  "choices": [
+    {
+      "text": "Limp back to the path",
+      "next": "s028",
+      "hp": -3
+    }
+  ]
+}

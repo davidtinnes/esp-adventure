@@ -1,0 +1,13 @@
+{
+  "title": "Rotted Planks",
+  "art": "cistern",
+  "text": "Without a bright lantern to spot the missing boards, your boot punches straight through rotted timber into the freezing cistern. You drag yourself onto the stone pier shivering and battered.",
+  "choices": [
+    {
+      "text": "Climb to Golden Horn",
+      "next": "a3_009",
+      "hp": -2,
+      "ward": -2
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Lead Token",
+  "art": "alley",
+  "text": "The bosun nods in approval and flips you a notched lead token along with a bundle of ship's biscuit. 'Show that at the lower pier before high tide. No warrant needed.'",
+  "choices": [
+    {
+      "text": "Take token & biscuit",
+      "next": "a2_016",
+      "rat": 2,
+      "set_flag": 28
+    }
+  ]
+}

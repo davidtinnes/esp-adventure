@@ -4,12 +4,14 @@
   "text": "A fat hare hangs in a brass wire snare. Taking it means food for the crags, though rustling in the undergrowth suggests a patrol is close.",
   "choices": [
     {
-      "text": "Take hare (+2FD, -1HP)",
+      "text": "Cut the hare free",
       "next": "s028",
       "rat": 2,
-      "hp": -1,
+      "hp": 0,
       "set_flag": 14,
-      "forbid_flag": 14
+      "forbid_flag": 14,
+      "risk": 40,
+      "fail_next": "s034_fail"
     },
     {
       "text": "Leave it untouched",

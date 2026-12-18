@@ -1,0 +1,34 @@
+{
+  "title": "Thames Quay",
+  "art": "westminster",
+  "text": "Fog blankets the slick river stairs where a dark brigantine groans at its moorings. Armed harbour-guards inspect every passenger. 'The Bosporus burns,' the captain calls. 'Show your warrant, pay the smugglers' due, or step back.'",
+  "choices": [
+    {
+      "text": "Show Royal Warrant",
+      "next": "a2_023",
+      "req_flag": 17,
+      "day": 2,
+      "rat": -1
+    },
+    {
+      "text": "Flash Smuggler's Token",
+      "next": "a2_023",
+      "req_flag": 28,
+      "day": 2,
+      "rat": -1
+    },
+    {
+      "text": "Bluff with forged seal",
+      "next": "a2_023",
+      "req_flag": 32,
+      "risk": 45,
+      "fail_next": "death_thames",
+      "day": 2,
+      "rat": -1
+    },
+    {
+      "text": "Return to Westminster",
+      "next": "a2_015"
+    }
+  ]
+}

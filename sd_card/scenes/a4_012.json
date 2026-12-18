@@ -1,0 +1,27 @@
+{
+  "title": "Echo Gallery",
+  "art": "sibyl_cave",
+  "text": "A narrow ledge skirts a bottomless volcanic fissure. Ahead stands a sealed bronze door bearing three rotating rings. Mist curls upward from the abyss.",
+  "choices": [
+    {
+      "text": "Align Flame, Leaf & Salt",
+      "next": "a4_002",
+      "req_flag": 53
+    },
+    {
+      "text": "Use Scholar's Key-Chart",
+      "next": "a4_002",
+      "req_flag": 19
+    },
+    {
+      "text": "Guess the bronze rings",
+      "next": "a4_002",
+      "risk": 60,
+      "fail_next": "a4_014"
+    },
+    {
+      "text": "Retreat to cavern mouth",
+      "next": "a4_001"
+    }
+  ]
+}

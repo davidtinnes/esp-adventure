@@ -1,11 +1,11 @@
 {
   "title": "Ancient Couch",
   "art": "sibyl_cave",
-  "text": "Carved stone and scattered scrolls rest beneath the brambles. A faint warmth lingers near the center of the chamber.",
+  "text": "Carved tufa stone and brittle scrolls rest beneath overhanging roots. Carved into the base are three worn glyphs: a burning brazier, a laurel leaf, and a wave of sea-salt.",
   "choices": [
     {
-      "text": "Read leaves by fire",
-      "next": "a4_002"
+      "text": "Enter left-hand arch",
+      "next": "a4_012"
     },
     {
       "text": "Return to cavern mouth",

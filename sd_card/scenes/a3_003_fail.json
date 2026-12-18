@@ -1,0 +1,13 @@
+{
+  "title": "Sentry Blade",
+  "art": "trenches",
+  "text": "The scholar cries out and a nearby guard slashes your shoulder with a rusted bayonet as you wrench the scroll free and dive into a shell crater.",
+  "choices": [
+    {
+      "text": "Crawl back to the trench",
+      "next": "a3_002",
+      "hp": -3,
+      "ward": -1
+    }
+  ]
+}

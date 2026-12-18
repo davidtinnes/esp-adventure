@@ -1,0 +1,13 @@
+{
+  "title": "Bazaar Looters",
+  "art": "bazaar",
+  "text": "Two knife-wielding deserters drop from a ruined balcony the moment you touch the chest! You parry a slash across your forearm and bolt into the smoke clutching only a torn sea-chart.",
+  "choices": [
+    {
+      "text": "Break free with chart",
+      "next": "a3_007",
+      "hp": -3,
+      "set_flag": 40
+    }
+  ]
+}

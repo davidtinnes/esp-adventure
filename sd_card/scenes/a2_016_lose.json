@@ -1,0 +1,13 @@
+{
+  "title": "Alley Ambush",
+  "art": "alley",
+  "text": "The dice come up snake eyes. When you reach for your purse, a cudgel clips your ribs in the gloom and nimble fingers strip two shillings from your belt.",
+  "choices": [
+    {
+      "text": "Stagger back to the lane",
+      "next": "a2_016",
+      "coin": -2,
+      "hp": -2
+    }
+  ]
+}

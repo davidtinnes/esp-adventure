@@ -1,0 +1,13 @@
+{
+  "title": "Sulfur Vent",
+  "art": "sibyl_cave",
+  "text": "The bronze lock jams and a hiss of scorching volcanic vapor blasts from the floor vents! Choking and blistered, you stagger back toward the entrance.",
+  "choices": [
+    {
+      "text": "Gasp back to the dome",
+      "next": "a4_001",
+      "hp": -2,
+      "ward": -2
+    }
+  ]
+}

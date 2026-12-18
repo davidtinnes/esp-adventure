@@ -1,16 +1,21 @@
 {
   "title": "Breached Wall",
   "art": "trenches",
-  "text": "Heat and smoke billow through a shattered gatehouse. Beyond the ruins, a coastal galley prepares to run west toward Italy under cover of dark.",
+  "text": "Heat and choking black smoke billow through the shattered Theodosian gatehouse. Beyond the burning rubble lies the night harbor of the Golden Horn, though every breath here sears your lungs.",
   "choices": [
     {
-      "text": "Slip to Golden Horn",
-      "next": "a3_009"
+      "text": "Dash through the smoke",
+      "next": "a3_009",
+      "ward": -2
     },
     {
-      "text": "Linger in ash (-3WD)",
-      "next": "a3_002",
-      "ward": -3
+      "text": "Cover mouth with mask",
+      "next": "a3_009",
+      "req_flag": 45
+    },
+    {
+      "text": "Back to Grand Bazaar",
+      "next": "a3_007"
     }
   ]
 }

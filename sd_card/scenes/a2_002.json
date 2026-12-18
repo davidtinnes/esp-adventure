@@ -1,7 +1,7 @@
 {
   "title": "Windsor Hall",
   "art": "windsor_hall",
-  "text": "Tapestries stir in the draft as Adrian studies dispatches by candlelight. 'London is divided,' he murmurs. 'My mother's partisans hold the river stairs, and a ship from Constantinople brings grim tidings.'",
+  "text": "Tapestries stir in the cold draft as Adrian studies dispatches by candlelight. 'London is fractured,' he murmurs. 'My mother's partisans control the river stairs, and a plague-ship from Constantinople brings grim tidings. Show me proof of your fidelity.'",
   "choices": [
     {
       "text": "Present Adrian's Signet",
@@ -10,17 +10,19 @@
       "forbid_flag": 17
     },
     {
-      "text": "Show Sibylline leaf",
+      "text": "Show the Sibylline leaf",
       "next": "a2_003",
       "req_flag": 2,
       "forbid_flag": 17
     },
     {
-      "text": "Ask for a ship east",
-      "next": "a2_005"
+      "text": "Share Countess's cipher",
+      "next": "a2_013",
+      "req_flag": 29,
+      "forbid_flag": 17
     },
     {
-      "text": "Return to Castle Gate",
+      "text": "Return to Windsor Gate",
       "next": "a2_001"
     }
   ]

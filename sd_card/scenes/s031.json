@@ -4,7 +4,7 @@
   "text": "Panting beneath a hollow oak, Lionel grins fiercely. 'You stood your ground for a stranger. Take these dried venison strips. I know the secret sheep-track up the Northern Crag\u2014and I'll vouch for you to Earl Adrian himself.'",
   "choices": [
     {
-      "text": "Take venison (+2FD)",
+      "text": "Accept the venison",
       "next": "s035",
       "rat": 2,
       "set_flag": 5

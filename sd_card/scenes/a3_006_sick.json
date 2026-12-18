@@ -1,0 +1,13 @@
+{
+  "title": "Fever's Touch",
+  "art": "lazaretto",
+  "text": "A dying soldier seizes your wrist and coughs black bile across your sleeve. The physician pays you two shillings, but a cold sweat already prickles your neck.",
+  "choices": [
+    {
+      "text": "Wash and step back",
+      "next": "a3_006",
+      "coin": 2,
+      "ward": -3
+    }
+  ]
+}

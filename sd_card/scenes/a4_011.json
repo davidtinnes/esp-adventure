@@ -1,0 +1,18 @@
+{
+  "title": "Ruined Temple",
+  "art": "bay_naples",
+  "text": "Vines twine around fluted marble drums. Beneath a fallen pediment you spy a bronze offering bowl and a dried waterskin, though a viper coils near the shadow of the plinth.",
+  "choices": [
+    {
+      "text": "Reach beneath the plinth",
+      "next": "a4_011_ok",
+      "risk": 45,
+      "fail_next": "a4_011_bite",
+      "set_flag": 25
+    },
+    {
+      "text": "Leave the ruins alone",
+      "next": "a4_000"
+    }
+  ]
+}

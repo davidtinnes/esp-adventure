@@ -1,0 +1,25 @@
+{
+  "title": "Smugglers' Den",
+  "art": "alley",
+  "text": "Casks of French brandy and oiled oilskins crowd a dripping brick vault. A one-eyed bosun eyes your boots. 'Need quiet passage past the Thames watch? Help us haul a crate through the sewer tide\u2014or trade a silver relic.'",
+  "choices": [
+    {
+      "text": "Haul cargo in the dark",
+      "next": "a2_018_ok",
+      "risk": 45,
+      "safe_flag": 4,
+      "fail_next": "a2_018_fail",
+      "set_flag": 36
+    },
+    {
+      "text": "Trade Abbey relic",
+      "next": "a2_018_ok",
+      "req_flag": 30,
+      "set_flag": 36
+    },
+    {
+      "text": "Leave the cellar",
+      "next": "a2_016"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Dark Alley",
+  "art": "alley",
+  "text": "A crooked brick lane reeks of coal smoke and river mud. Beneath a sputtering lantern, a scarred forger offers forged river papers for three shillings, while a doorway leads down to the smugglers' cellar.",
+  "choices": [
+    {
+      "text": "Buy forged sea papers",
+      "next": "a2_017",
+      "coin": -3,
+      "req_coin": 3,
+      "forbid_flag": 32
+    },
+    {
+      "text": "Visit smugglers' cellar",
+      "next": "a2_018",
+      "forbid_flag": 36
+    },
+    {
+      "text": "Gamble dice with rogues",
+      "next": "a2_016_win",
+      "req_coin": 2,
+      "risk": 50,
+      "fail_next": "a2_016_lose"
+    },
+    {
+      "text": "Return to Westminster",
+      "next": "a2_015"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Abbey Crypts",
+  "art": "chapel",
+  "text": "Cold air rises from the mossy undercroft beneath Westminster. Between shattered effigies sits a tarnished silver reliquary, while a coughing pilgrim shelters beside a guttering tallow candle.",
+  "choices": [
+    {
+      "text": "Pry open the reliquary",
+      "next": "a2_020",
+      "risk": 40,
+      "fail_next": "a2_021",
+      "set_flag": 35
+    },
+    {
+      "text": "Share bread with pilgrim",
+      "next": "a2_020_gift",
+      "req_rat": 1,
+      "rat": -1,
+      "set_flag": 35
+    },
+    {
+      "text": "Ascend to the square",
+      "next": "a2_015"
+    }
+  ]
+}

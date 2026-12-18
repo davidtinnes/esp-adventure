@@ -1,0 +1,12 @@
+{
+  "title": "Scout's Debt",
+  "art": "constantinople",
+  "text": "You lever the timber clear and haul the bruised scout to his feet. 'My brother commands the galley at the Golden Horn,' he gasps, pressing his copper signet into your hand. 'Show him this\u2014he'll sail you west for free.'",
+  "choices": [
+    {
+      "text": "Take the galley token",
+      "next": "a3_002",
+      "set_flag": 41
+    }
+  ]
+}

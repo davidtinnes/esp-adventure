@@ -1,0 +1,13 @@
+{
+  "title": "Silver Relic",
+  "art": "chapel",
+  "text": "The rusted clasp yields cleanly. Inside lies a heavy silver Byzantine cross and two old shillings\u2014precious currency on the London docks.",
+  "choices": [
+    {
+      "text": "Pocket the cross & coin",
+      "next": "a2_015",
+      "coin": 2,
+      "set_flag": 30
+    }
+  ]
+}

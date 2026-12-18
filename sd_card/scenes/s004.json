@@ -4,7 +4,7 @@
   "text": "Beneath a collapsed turf roof you pry loose a pair of ash oars wrapped in tarred canvas, plus a rusted fish-spear. The floorboards groan and snap beneath your boots, scraping your shin.",
   "choices": [
     {
-      "text": "Take oars (-1HP)",
+      "text": "Wrench the oars loose",
       "next": "s002",
       "hp": -1,
       "set_flag": 10,

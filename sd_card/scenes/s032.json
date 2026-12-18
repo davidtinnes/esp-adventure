@@ -12,11 +12,13 @@
       "forbid_flag": 13
     },
     {
-      "text": "Climb in quietly (-2HP)",
+      "text": "Force the shutter",
       "next": "s033",
-      "hp": -2,
+      "hp": -1,
       "set_flag": 13,
-      "forbid_flag": 13
+      "forbid_flag": 13,
+      "risk": 45,
+      "fail_next": "s032_fail"
     },
     {
       "text": "Leave before guards come",

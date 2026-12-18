@@ -1,0 +1,12 @@
+{
+  "title": "Slick Slate",
+  "art": "windsor",
+  "text": "Halfway up the wet wall, a mossy gutter tears away in your hands. You crash into the boxwood hedges below, bruised and gasping as lanterns flare along the battlements.",
+  "choices": [
+    {
+      "text": "Limp back to the gate",
+      "next": "a2_001",
+      "hp": -3
+    }
+  ]
+}

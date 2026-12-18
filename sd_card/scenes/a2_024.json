@@ -1,0 +1,20 @@
+{
+  "title": "Ghost Barque",
+  "art": "open_sea",
+  "text": "At dawn, a listing Venetian merchant barque drifts across your bow flying the yellow quarantine flag. Its deck is silent, but crates of fresh casks and gilded chests lie lashed to the mainmast.",
+  "choices": [
+    {
+      "text": "Row over to salvage",
+      "next": "a2_025",
+      "risk": 50,
+      "safe_flag": 45,
+      "fail_next": "a2_026"
+    },
+    {
+      "text": "Sail straight for Greece",
+      "next": "a3_001",
+      "day": 2,
+      "rat": -1
+    }
+  ]
+}

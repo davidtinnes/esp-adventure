@@ -1,0 +1,39 @@
+{
+  "title": "Open Sea",
+  "art": "open_sea",
+  "text": "Black Mediterranean swells slam the brigantine's bow as gale winds shred the topsails. Down in the lantern-lit forecastle, two sailors shiver with dark swellings beneath their ears\u2014the eastern plague has already boarded.",
+  "choices": [
+    {
+      "text": "Stand the storm watch",
+      "next": "a2_024",
+      "hp": -2,
+      "day": 2,
+      "rat": -1,
+      "set_flag": 38
+    },
+    {
+      "text": "Tend the fevered crew",
+      "next": "a2_024",
+      "ward": -3,
+      "coin": 3,
+      "day": 2,
+      "set_flag": 38
+    },
+    {
+      "text": "Share Plague Tonic",
+      "next": "a2_024",
+      "req_flag": 6,
+      "ward": 2,
+      "coin": 2,
+      "day": 2,
+      "rat": -1,
+      "set_flag": 38
+    },
+    {
+      "text": "Barricade in your bunk",
+      "next": "a2_024",
+      "day": 2,
+      "rat": -2
+    }
+  ]
+}

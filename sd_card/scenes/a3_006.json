@@ -1,28 +1,37 @@
 {
   "title": "Lazaretto",
   "art": "lazaretto",
-  "text": "Inside the canvas quarantine tent, an herb brazier crackles beside rows of straw cots. An exhausted Greek physician sorts glass phials by lantern light.",
+  "text": "Herb smoke curls inside the dim quarantine tent. A weary physician tends rows of fevered soldiers. 'Two shillings for bitter wormwood draught, or two for clean linen bandages. Or lend a hand with the dying, if you dare the contagion.'",
   "choices": [
     {
-      "text": "Herb draught (+3WD,1c)",
+      "text": "Buy wormwood draught",
       "next": "a3_006",
-      "req_coin": 1,
-      "coin": -1,
+      "req_coin": 2,
+      "coin": -2,
       "ward": 3,
       "forbid_flag": 21,
       "set_flag": 21
     },
     {
-      "text": "Bind wounds (+3HP,1c)",
+      "text": "Pay for clean bandages",
       "next": "a3_006",
-      "req_coin": 1,
-      "coin": -1,
+      "req_coin": 2,
+      "coin": -2,
       "hp": 3,
       "forbid_flag": 22,
       "set_flag": 22
     },
     {
-      "text": "Return to Bosporus",
+      "text": "Assist the physician",
+      "next": "a3_006_aid",
+      "risk": 45,
+      "safe_flag": 45,
+      "fail_next": "a3_006_sick",
+      "forbid_flag": 42,
+      "set_flag": 42
+    },
+    {
+      "text": "Return to the shore",
       "next": "a3_001"
     }
   ]

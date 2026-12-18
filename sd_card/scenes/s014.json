@@ -1,10 +1,10 @@
 {
   "title": "Peddler's Cart",
   "art": "peddler",
-  "text": "Glass phials clink beneath a waxed awning. A sharp-nosed peddler sells camphor plague-tonic, coils of hemp climbing rope, and brass storm lanterns. 'Winter kills the careless,' she remarks.",
+  "text": "Under a waxed canvas awning, a peddler displays three wares: amber Plague Tonic for two shillings, stout hemp rope for two, and a wind-proof brass storm lantern for three.",
   "choices": [
     {
-      "text": "Buy Plague Tonic (2c)",
+      "text": "Buy a Plague Tonic",
       "next": "s014",
       "coin": -2,
       "ward": 4,
@@ -12,7 +12,7 @@
       "set_flag": 6
     },
     {
-      "text": "Buy Hemp Rope (2c)",
+      "text": "Buy a coil of hemp rope",
       "next": "s014",
       "coin": -2,
       "req_coin": 2,
@@ -20,7 +20,7 @@
       "forbid_flag": 8
     },
     {
-      "text": "Buy Storm Lantern (3c)",
+      "text": "Buy the brass lantern",
       "next": "s014",
       "coin": -3,
       "req_coin": 3,

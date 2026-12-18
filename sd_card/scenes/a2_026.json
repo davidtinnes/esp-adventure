@@ -1,0 +1,15 @@
+{
+  "title": "Plague Hold",
+  "art": "open_sea",
+  "text": "Rotten deckboards give way beneath your boots, dropping you into a reeking bilge strewn with fever-blackened rags. You claw back to the skiff trembling with chills.",
+  "choices": [
+    {
+      "text": "Push on to the Bosporus",
+      "next": "a3_001",
+      "hp": -2,
+      "ward": -3,
+      "day": 2,
+      "rat": -1
+    }
+  ]
+}

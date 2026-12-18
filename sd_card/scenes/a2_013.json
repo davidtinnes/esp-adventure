@@ -1,0 +1,14 @@
+{
+  "title": "Cipher Decoded",
+  "art": "windsor_hall",
+  "text": "Adrian's face hardens as he turns the brass wheel. 'This exposes my mother's spies on the river!' He seals your royal warrant, adds four sovereigns, and slips a vial of rare eastern laudanum into your satchel.",
+  "choices": [
+    {
+      "text": "Take the royal bounty",
+      "next": "a2_001",
+      "coin": 4,
+      "ward": 2,
+      "set_flag": 17
+    }
+  ]
+}

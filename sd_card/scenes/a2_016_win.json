@@ -1,0 +1,12 @@
+{
+  "title": "Loaded Bones",
+  "art": "alley",
+  "text": "The ivory dice clatter against wet cobbles\u2014double sixes! The cursing river-rats toss three shillings into your palm before slinking into the fog.",
+  "choices": [
+    {
+      "text": "Pocket the winnings",
+      "next": "a2_016",
+      "coin": 3
+    }
+  ]
+}

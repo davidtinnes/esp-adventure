@@ -1,0 +1,14 @@
+{
+  "title": "Hermit's Boon",
+  "art": "bay_naples",
+  "text": "The hermit smiles and anoints your brow with cool olive oil, clearing the fever from your veins. 'You carry the scholar's wisdom. Walk the left-hand arch inside the dome, and fear no chasm.'",
+  "choices": [
+    {
+      "text": "Thank him & step back",
+      "next": "a4_000",
+      "ward": 3,
+      "hp": 2,
+      "set_flag": 53
+    }
+  ]
+}

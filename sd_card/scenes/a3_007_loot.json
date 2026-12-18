@@ -1,0 +1,14 @@
+{
+  "title": "Hidden Cache",
+  "art": "bazaar",
+  "text": "Beneath a collapsed cedar counter you uncover a brass astrolabe, dried figs, and a leather pouch of Byzantine coin\u2014plus a rolled sea-chart of the Aegean shoals!",
+  "choices": [
+    {
+      "text": "Take chart, coin & figs",
+      "next": "a3_007",
+      "coin": 3,
+      "rat": 2,
+      "set_flag": 40
+    }
+  ]
+}

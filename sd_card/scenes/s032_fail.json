@@ -1,0 +1,12 @@
+{
+  "title": "Hound's Teeth",
+  "art": "preserves",
+  "text": "The rusted latch snaps loud as a pistol shot. The keeper's mastiff lunges through the bracken, tearing your sleeve and biting deep before you vault the wall empty-handed.",
+  "choices": [
+    {
+      "text": "Flee into the ferns",
+      "next": "s028",
+      "hp": -3
+    }
+  ]
+}
